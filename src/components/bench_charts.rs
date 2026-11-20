@@ -9,7 +9,7 @@ pub fn BenchCharts() -> Node {
     var currentMetric = 'throughput';
     function getMetricData() {
         var t = function(k, fb) { return window.yavT ? window.yavT(k, fb) : fb; };
-        var usLabel = 'yav.rs 0.1.5 · ' + t('bench.charts.compiled_rsx', 'compiled RSX');
+        var usLabel = 'yav.rs 0.1.7 · ' + t('bench.charts.compiled_rsx', 'compiled RSX');
         return {
             throughput: {
                 title: t('bench.charts.m1.tab', 'Throughput (req/s)'),
@@ -190,7 +190,7 @@ pub fn BenchCharts() -> Node {
                         <div class="flex justify-between font-mono text-[13px]">
                             <span class="text-paper font-semibold flex items-center">
                                 <span class="dot dot-ok pulse-dot mr-2"></span>
-                                "yav.rs 0.1.5 · "<span data-i18n="bench.charts.compiled_rsx">"compiled RSX"</span>
+                                "yav.rs 0.1.7 · "<span data-i18n="bench.charts.compiled_rsx">"compiled RSX"</span>
                             </span>
                             <span class="text-oxide font-bold">"124,500"<span data-i18n="bench.charts.unit.reqs">" req/s"</span></span>
                         </div>

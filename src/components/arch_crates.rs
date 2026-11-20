@@ -58,11 +58,11 @@ window.selectCrate = function(crateId, skipScroll) {
         },
         'ui': {
             name: 'yav-ui',
-            badge: t('arch.crates.c_ui.badge', 'Tier 03 — 60+ Enterprise Components & Themes'),
+            badge: t('arch.crates.c_ui.badge', 'Tier 03 — 82 Enterprise Components & Themes'),
             file: 'crates/yav-ui/src/lib.rs',
-            desc: t('arch.crates.c_ui.desc', 'Library of 60+ enterprise UI primitives: server-rendered SVG Charts (Line, Bar, Donut, Sparkline, Heatmap, Sankey, Radar), DataGrid, KanbanBoard with O(1) LexoRank, FlowCanvas node graph with live Bézier curve rerouting, in-app DevTools HUD, Calendar, reactive Spreadsheet formula engine, 3D ModelViewer, and 8 design themes.'),
+            desc: t('arch.crates.c_ui.desc', 'Library of 82 enterprise UI primitives: server-rendered SVG Charts (Line, Bar, Donut, Sparkline, Heatmap, Sankey, Radar), DataGrid, KanbanBoard with O(1) LexoRank, FlowCanvas node graph with live Bézier curve rerouting, in-app DevTools HUD, Calendar, reactive Spreadsheet formula engine, 3D ModelViewer, and 8 design themes.'),
             deps: 'yav-core, yav-macros, yav-icons',
-            code: '// yav-ui: 60+ enterprise UI components\nuse yav::ui::charts::{LineChart, DonutChart};\nuse yav::ui::kanban::KanbanBoard;\nuse yav::ui::model_viewer_3d::ModelViewer3D;\n\nrsx! {\n    <LineChart id="perf" series={perf_data} />\n    <KanbanBoard id="sprint" drop_url="/api/move" />\n    <ModelViewer3D shape="cube" orbit_controls=true />\n}',
+            code: '// yav-ui: 82 enterprise UI components\nuse yav::ui::charts::{LineChart, DonutChart};\nuse yav::ui::kanban::KanbanBoard;\nuse yav::ui::model_viewer_3d::ModelViewer3D;\n\nrsx! {\n    <LineChart id="perf" series={perf_data} />\n    <KanbanBoard id="sprint" drop_url="/api/move" />\n    <ModelViewer3D shape="cube" orbit_controls=true />\n}',
             codeHtml: '<span class="token-comment">// yav-ui: 60+ enterprise UI components</span>\n<span class="token-keyword">use</span> yav::ui::charts::{<span class="token-type">LineChart</span>, <span class="token-type">DonutChart</span>};\n<span class="token-keyword">use</span> yav::ui::kanban::<span class="token-type">KanbanBoard</span>;\n<span class="token-keyword">use</span> yav::ui::model_viewer_3d::<span class="token-type">ModelViewer3D</span>;\n\n<span class="token-macro">rsx!</span> {\n    <span class="token-tag">&lt;LineChart</span> <span class="token-attr">id</span>=<span class="token-string">"perf"</span> <span class="token-attr">series</span>={<span class="token-var">perf_data</span>} <span class="token-tag">/&gt;</span>\n    <span class="token-tag">&lt;KanbanBoard</span> <span class="token-attr">id</span>=<span class="token-string">"sprint"</span> <span class="token-attr">drop_url</span>=<span class="token-string">"/api/move"</span> <span class="token-tag">/&gt;</span>\n    <span class="token-tag">&lt;ModelViewer3D</span> <span class="token-attr">shape</span>=<span class="token-string">"cube"</span> <span class="token-attr">orbit_controls</span>=<span class="token-bool">true</span> <span class="token-tag">/&gt;</span>\n}'
         },
         'icons': {
@@ -273,7 +273,7 @@ window.addEventListener('yav:langchange', function() {
                             <div class="flex items-center gap-3 pl-1">
                                 {render_icon("box", IconSize::Sm, Some("w-4 h-4 text-dim group-hover:text-oxide"), None)}
                                 <div>
-                                    <span class="text-[10px] text-dim block tracking-wider uppercase" data-i18n="arch.crates.c_ui.tier">"Tier 03 · 60+ Primitives"</span>
+                                    <span class="text-[10px] text-dim block tracking-wider uppercase" data-i18n="arch.crates.c_ui.tier">"Tier 03 · 82 Primitives"</span>
                                     <span class="font-semibold text-paper text-[14px] group-hover:text-oxide">"yav-ui"</span>
                                 </div>
                             </div>

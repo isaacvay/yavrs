@@ -30,7 +30,7 @@ pub async fn components(_req: Request) -> yav::server::HtmlPage {
                         </button>
                         <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded bg-sunk border border-rule text-dim text-[11px]">
                             <span class="dot dot-ok"></span>
-                            <span class="text-paper font-semibold" data-i18n="comp.pill.prims">"60+ primitives"</span>
+                            <span class="text-paper font-semibold" data-i18n="comp.pill.prims">"82 primitives"</span>
                             <span class="text-dim" data-i18n="comp.pill.icons">"· 13,000+ icons"</span>
                         </div>
                     </div>

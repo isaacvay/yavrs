@@ -235,7 +235,7 @@ pub fn DocsGettingStarted() -> Node {
                     </div>
                     <div class="ide-status">
                         <span>"TOML · UTF-8 · package.yavml"</span>
-                        <span data-i18n="docs.gs.parser_ver">"Yav Engine Parser v0.1.5"</span>
+                        <span data-i18n="docs.gs.parser_ver">"Yav Engine Parser v0.1.7"</span>
                     </div>
                 </div>
 
@@ -314,8 +314,8 @@ pub fn DocsGettingStarted() -> Node {
                     <tbody>
                         <tr class="us">
                             <td class="text-paper font-semibold">"yav new <name>"</td>
-                            <td class="text-dim">"—"</td>
-                            <td data-i18n="docs.gs.c_new">"Scaffolds a complete project with routes, layouts, and Tailwind"</td>
+                            <td class="text-dim">"--check"</td>
+                            <td data-i18n="docs.gs.c_new">"Scaffolds a complete project with routes, layouts, and Tailwind (--check validates with cargo check)"</td>
                         </tr>
                         <tr>
                             <td class="text-paper font-semibold">"yav dev"</td>
@@ -339,8 +339,8 @@ pub fn DocsGettingStarted() -> Node {
                         </tr>
                         <tr>
                             <td class="text-paper font-semibold">"yav update"</td>
-                            <td class="text-dim">"--check, --self, --project"</td>
-                            <td data-i18n="docs.gs.c_upd">"Upgrades CLI binary, manifest dependencies, and Tailwind binary (aliases: up, upgrade)"</td>
+                            <td class="text-dim">"--check, --self, --project, --git, --force"</td>
+                            <td data-i18n="docs.gs.c_upd">"Upgrades CLI binary atomically (self_replace on Windows) and project crates (aliases: up, upgrade)"</td>
                         </tr>
                         <tr class="us">
                             <td class="text-paper font-semibold">"yav add <component>"</td>
@@ -364,8 +364,8 @@ pub fn DocsGettingStarted() -> Node {
                         </tr>
                         <tr class="us">
                             <td class="text-paper font-semibold">"yav test"</td>
-                            <td class="text-dim">"—"</td>
-                            <td data-i18n="docs.gs.c_tst">"Runs the workspace test suite across all project modules"</td>
+                            <td class="text-dim">"[filter] [-- <args>]"</td>
+                            <td data-i18n="docs.gs.c_tst">"Runs workspace tests, forwarding filters and arguments directly to cargo test"</td>
                         </tr>
                         <tr>
                             <td class="text-paper font-semibold">"yav run <script>"</td>

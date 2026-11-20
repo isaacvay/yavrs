@@ -688,6 +688,50 @@ pub fn DocsServer() -> Node {
                     </div>
                 </div>
             </section>
+
+            // =========================================================================
+            // 3.13 OPT-IN INTEGRATIONS & ROADMAP ADAPTERS (YAV::SERVER::ROADMAP)
+            // =========================================================================
+            <section id="opt-in-integrations" class="space-y-6 scroll-mt-24">
+                <div class="sec-head">
+                    <span class="n">"3.13"</span>
+                    <span class="t" data-i18n="docs.srv.3_13_sec">"Opt-In Integrations & Roadmap Adapters"</span>
+                    <span class="sec-rule"></span>
+                    <span class="r" data-i18n="docs.srv.3_13_r">"Feature-Gated"</span>
+                </div>
+                <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.srv.3_13_title">"Enterprise adapters compiled only when your application needs them."</h2>
+                <p class="text-mute text-[15.5px] leading-relaxed">
+                    <span data-i18n="docs.srv.3_13_p1">"The default Yav build links only the minimal dependency set required for high-speed SSR. Additional enterprise integrations live under "</span>
+                    <code class="inline">"yav::server::roadmap"</code>
+                    <span data-i18n="docs.srv.3_13_p2">" and are activated via Cargo features with zero runtime bloat, real pooled database drivers, durable background jobs, process-local tagged caching, real SMTP mail delivery, and OpenTelemetry OTLP exporters."</span>
+                </p>
+
+                <div class="ide-window">
+                    <div class="ide-head">
+                        <div class="flex items-center h-full">
+                            <div class="ide-tab">
+                                {render_icon("box", IconSize::Sm, Some("w-3.5 h-3.5 text-oxide"), None)}
+                                "Cargo.toml & src/server.rs"
+                            </div>
+                        </div>
+                        <span class="text-[11px] text-oxide font-mono">"yav::server::roadmap"</span>
+                    </div>
+                    <div class="p-6 code space-y-1.5 overflow-x-auto text-[13px] bg-[#0b0b0d]">
+                        <div class="token-comment">"# 1. Enable opt-in features in Cargo.toml (zero runtime overhead if unused)"</div>
+                        <div><span class="token-keyword">"[dependencies]"</span></div>
+                        <div>"yav = { "<span class="token-attr">"version"</span>" = "<span class="token-string">"\"0.1.7\""</span>", "<span class="token-attr">"features"</span>" = ["<span class="token-string">"\"sqlite\""</span>", "<span class="token-string">"\"durable-jobs\""</span>", "<span class="token-string">"\"smtp\""</span>", "<span class="token-string">"\"tagged-cache\""</span>"] }"</div>
+                        <div class="pt-2 token-comment">"// 2. Consume real pooled drivers and background job queues"</div>
+                        <div><span class="token-keyword">"use "</span>"yav::server::roadmap::persistence::"<span class="token-type">"SqliteDatabaseAdapter"</span>";"</div>
+                        <div><span class="token-keyword">"use "</span>"yav::server::roadmap::jobs::"<span class="token-type">"SqliteJobQueue"</span>";"</div>
+                        <div><span class="token-keyword">"use "</span>"yav::server::roadmap::email::"<span class="token-type">"SmtpMailAdapter"</span>";"</div>
+                        <div><span class="token-keyword">"use "</span>"yav::server::roadmap::persistence::"<span class="token-type">"MokaCacheAdapter"</span>";"</div>
+                    </div>
+                    <div class="ide-status">
+                        <span data-i18n="docs.srv.3_13_st_l">"14 opt-in integrations: sqlite, postgres, durable-jobs, tagged-cache, smtp, http-llm, oauth, argon2..."</span>
+                        <span class="text-ok" data-i18n="docs.srv.3_13_st_r">"Zero Bloat · Feature-Gated"</span>
+                    </div>
+                </div>
+            </section>
         </div>
     }
 }

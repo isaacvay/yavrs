@@ -83,7 +83,7 @@ pub const ENTRIES: &[Entry] = &[
     ("mobile.card.faq.title", "Why Yav?", "Pourquoi Yav ?", "¿Por qué Yav?", "Warum Yav?"),
     ("mobile.card.privacy.desc", "Zero tracking", "Zéro traçage", "Cero rastreo", "Kein Tracking"),
     ("mobile.card.privacy.title", "Security", "Sécurité", "Seguridad", "Sicherheit"),
-    ("mobile.card.releases.desc", "v0.1.5 stable", "v0.1.5 stable", "v0.1.5 estable", "v0.1.5 stabil"),
+    ("mobile.card.releases.desc", "v0.1.7 stable", "v0.1.7 stable", "v0.1.7 estable", "v0.1.7 stabil"),
     ("mobile.card.releases.title", "Changelog", "Changelog", "Changelog", "Changelog"),
     ("mobile.card.showcase.desc", "Production systems", "Systèmes en prod", "Sistemas en prod.", "Produktivsysteme"),
     ("mobile.card.showcase.title", "Showcase", "Vitrine", "Casos de uso", "Showcase"),

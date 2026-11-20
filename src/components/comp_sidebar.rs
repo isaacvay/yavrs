@@ -111,7 +111,7 @@ pub fn ComponentSidebar() -> Node {
                         "Every component compiles directly into native Rust RSX functions. No JavaScript bundle, instant First Contentful Paint."
                     </p>
                     <div class="pt-2 border-t border-[rgba(236,233,227,0.08)] flex justify-between text-[10px] text-faint">
-                        <span data-i18n="comp.side.rt_prims">"60+ Primitives"</span>
+                        <span data-i18n="comp.side.rt_prims">"82 Primitives"</span>
                         <span class="text-oxide" data-i18n="comp.side.rt_icons">"13,000+ Icons"</span>
                     </div>
                 </div>

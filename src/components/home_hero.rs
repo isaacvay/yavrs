@@ -108,7 +108,7 @@ window.runHeroSpecAnimation = function() {
                     </div>
                     <a href="/docs" class="chip hover:border-[rgba(236,233,227,0.24)] transition-colors">
                         <span class="dot pulse-dot text-[#e0592f]"></span>
-                        <span data-i18n="hero.pill.engine">"v0.1.5 — Axum 0.8 · 60+ UI Primitives · AI SDK & MCP"</span>
+                        <span data-i18n="hero.pill.engine">"v0.1.7 — Axum 0.8 · 82 UI Components · AI SDK & MCP"</span>
                     </a>
                 </div>
 
@@ -131,7 +131,7 @@ window.runHeroSpecAnimation = function() {
                 <div class="grid lg:grid-cols-12 gap-10 pt-8 sm:pt-12 items-start">
                     <div class="lg:col-span-5 space-y-8 fade" style="--d:450ms">
                         <p class="lede">
-                            <strong data-i18n="hero.subtitle.bold">"Compiled RSX templates, 60+ UI primitives, AI SDK & MCP, and Tailwind — in one native binary."</strong>
+                            <strong data-i18n="hero.subtitle.bold">"Compiled RSX templates, 82 UI components, AI SDK & MCP, and Tailwind — in one native binary."</strong>
                             <span data-i18n="hero.subtitle.rest">" No Node. No npm. No hydration tax. Just Axum 0.8, Tokio and the Rust compiler doing what they do best."</span>
                         </p>
                         <div class="flex flex-wrap items-center gap-3">

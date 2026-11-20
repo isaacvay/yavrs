@@ -69,6 +69,7 @@ pub fn DocsSidebar() -> Node {
                         <a href="#resilience" class="doc-nav-item" data-i18n="docs.side.3_10">"3.10 Resilience & XFetch"</a>
                         <a href="#passkeys-rebac" class="doc-nav-item" data-i18n="docs.side.3_11">"3.11 Passkeys & ReBAC Graph"</a>
                         <a href="#modern-protocols" class="doc-nav-item" data-i18n="docs.side.3_12">"3.12 GraphQL, Turbo & Tus"</a>
+                        <a href="#opt-in-integrations" class="doc-nav-item" data-i18n="docs.side.3_13">"3.13 Opt-In Integrations"</a>
                     </div>
                 </div>
 
@@ -86,7 +87,7 @@ pub fn DocsSidebar() -> Node {
                         <a href="#tree-shaking" class="doc-nav-item" data-i18n="docs.side.4_6">"4.6 SSR Tree-Shaking Runtimes"</a>
                         <a href="#htmx-interactivity" class="doc-nav-item" data-i18n="docs.side.4_7">"4.7 HTMX & Partial Fragments"</a>
                         <a href="#icons-catalog" class="doc-nav-item" data-i18n="docs.side.4_8">"4.8 13,000+ Icon System"</a>
-                        <a href="#ui-scaffolding" class="doc-nav-item" data-i18n="docs.side.4_9">"4.9 yav add (60+ Primitives)"</a>
+                        <a href="#ui-scaffolding" class="doc-nav-item" data-i18n="docs.side.4_9">"4.9 yav add (82 Primitives)"</a>
                     </div>
                 </div>
 

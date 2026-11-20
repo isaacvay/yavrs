@@ -25,7 +25,7 @@ pub fn HomeEcosystem() -> Node {
                     <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
                     <div class="flex items-center justify-between">
                         <span class="label text-oxide">"yav-ui"</span>
-                        <span class="chip text-[11px]" data-i18n="eco.c1.chip">"60+ primitives"</span>
+                        <span class="chip text-[11px]" data-i18n="eco.c1.chip">"82 primitives"</span>
                     </div>
                     <h3 class="text-[20px] text-paper" data-i18n="eco.c1.title">"UI Primitives"</h3>
                     <p class="text-[13.5px] text-mute leading-relaxed" data-i18n="eco.c1.desc">

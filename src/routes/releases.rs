@@ -25,13 +25,81 @@ pub async fn releases(_req: Request) -> yav::server::HtmlPage {
 
                 // Timeline
                 <div class="space-y-12">
-                    // Release v0.1.5
+                    // Release v0.1.7
                     <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-ok">
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
-                                <span class="text-2xl font-bold font-mono text-paper">"v0.1.5"</span>
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.1.7"</span>
                                 <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-ok border border-rule" data-i18n="releases.tag.current">
                                     "CURRENT STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v017.date">"November 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v017.summary">
+                            "Toolchain hardening and reliability release delivering atomic CLI self-replacement on Windows via self_replace, live-streamed compilation output during updates, granular cargo update -p project dependency refreshes, honest offline version skipping, test client proxy isolation (.no_proxy()), and comprehensive intra-doc link repairs across all crates."
+                        </p>
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="text-paper font-semibold font-mono uppercase tracking-wider text-[11px]" data-i18n="releases.highlights_lbl">
+                                "Highlights & Architectural Additions:"
+                            </div>
+                            <ul class="space-y-2 text-mute pl-4 list-disc">
+                                <li><strong class="text-paper" data-i18n="releases.v017.h1_t">"Atomic Windows CLI Update (self_replace):"</strong><span data-i18n="releases.v017.h1_d">" yav update on Windows builds into a temporary root and atomically replaces the running executable with self_replace, eliminating file locking conflicts. Live Cargo build output is streamed directly to stdout instead of remaining silent."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v017.h2_t">"Granular Project Dependency Updates:"</strong><span data-i18n="releases.v017.h2_d">" Project updates now refresh only changed Yav crates with cargo update -p instead of blanket updating the entire workspace lockfile; manifest parsing accurately recognizes [dependencies.yav], targets, and yav.toml."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v017.h3_t">"Honest Offline Fallback & Validation:"</strong><span data-i18n="releases.v017.h3_d">" When offline, remote version checks are transparently reported as skipped rather than masquerading as the CLI version; --force prevents accidental project downgrades, and conflicting update flags (--self/--git with --project) are rejected."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v017.h4_t">"HTTP Test Client Proxy Isolation & Intra-Doc Links:"</strong><span data-i18n="releases.v017.h4_d">" Integration tests enforce .no_proxy() on test clients to eliminate spurious 400 Bad Request errors from system/corporate loopback proxies, alongside resolved intra-doc links across yav-build, yav-icons, yav-macros, and yav-server."</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.1.7 · yav-cli 0.1.7"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.1.6
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.1.6"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v016.date">"November 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v016.summary">
+                            "Comprehensive security audit remediation and enterprise capabilities release introducing 14 opt-in feature-gated integrations (SQLite, PostgreSQL, durable jobs, tagged cache, SMTP, object storage, HTTP LLM, validation, schema codegen, OAuth, Argon2, OTel SDK, a11y, advanced i18n), WASM Island CSP nonces, concurrent and out-of-order dynamic PPR streaming, and hardened RFC 8291 Web Push encryption."
+                        </p>
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="text-paper font-semibold font-mono uppercase tracking-wider text-[11px]" data-i18n="releases.highlights_lbl">
+                                "Highlights & Architectural Additions:"
+                            </div>
+                            <ul class="space-y-2 text-mute pl-4 list-disc">
+                                <li><strong class="text-paper" data-i18n="releases.v016.h1_t">"14 Opt-In Feature Integrations (yav::server::roadmap):"</strong><span data-i18n="releases.v016.h1_d">" Zero runtime bloat: real pooled SqliteDatabaseAdapter / PostgresDatabaseAdapter, SqliteJobQueue durable jobs with claim leasing, MokaCacheAdapter tagged caching, SmtpMailAdapter via lettre, ObjectStoreAdapter, HttpLlmAdapter for OpenAI-compatible endpoints, Argon2Hasher, OAuthTokenClient with PKCE S256, and OTLP OpenTelemetry SDK."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v016.h2_t">"Security Audit Remediations (AUDIT-2026-11-13):"</strong><span data-i18n="releases.v016.h2_d">" WASM Island CSP nonces (.with_nonce(...)), hardened federation proxies with upstream HTTP status checking and loopback isolation, PPR memory bounding (1024-shell cache), and strict script escaping via escape_js_string_literal."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v016.h3_t">"RFC 8291 Web Push & CSRF Hardening:"</strong><span data-i18n="releases.v016.h3_d">" True two-stage HKDF aes128gcm derivation binding the 16-byte salt and last-record delimiter for real push services, SSRF endpoint validation, and production-enforced CSRF protection with CSPRNG secrets."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v016.h4_t">"Concurrent & Out-of-Order PPR Streaming:"</strong><span data-i18n="releases.v016.h4_d">" Parallel slot resolution via join_all for static shells, and out-of-order dynamic streaming via FuturesUnordered + bounded mpsc channels that swap slots in the client DOM as soon as each finishes."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v016.h5_t">"Real-Time AI Token Streaming & Bounded RAG:"</strong><span data-i18n="releases.v016.h5_d">" Native stream_text_channel and stream_text_stream in yav-server::ai for streaming LLM responses token-by-token without buffering, and capacity-bounded VectorIndex with O(N + K log K) selection."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v016.h6_t">"CLI Toolbelt & Dev Server Improvements:"</strong><span data-i18n="releases.v016.h6_d">" Project verification via yav new --check, trailing passthrough arguments in yav test (e.g. yav test my_filter -- --nocapture), and clean SIGINT / Ctrl+C port releasing via ReloadShutdown."</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.1.6 · yav-cli 0.1.6"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.1.5
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.1.5"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
                                 </span>
                             </div>
                             <span class="text-xs font-mono text-dim" data-i18n="releases.v015.date">"November 2026"</span>

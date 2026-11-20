@@ -30,6 +30,7 @@ pub fn DocsToc() -> Node {
                     <a href="#resilience" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.resilience">"Resilience & XFetch"</a>
                     <a href="#passkeys-rebac" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.passkeys">"Passkeys & ReBAC"</a>
                     <a href="#modern-protocols" class="block hover:text-paper transition-colors py-0.5">"GraphQL, Turbo & Tus"</a>
+                    <a href="#opt-in-integrations" class="block hover:text-paper transition-colors py-0.5">"Opt-In Integrations"</a>
                     <a href="#zero-js-microactions" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.micro">"Zero-JS Micro-Actions"</a>
                     <a href="#cursor-tracking" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.cursor">"Cursor & 3D Tilt"</a>
                     <a href="#motion-springs" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.spring">"Spring Motion"</a>
@@ -38,7 +39,7 @@ pub fn DocsToc() -> Node {
                     <a href="#tree-shaking" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.shake">"SSR Tree-Shaking"</a>
                     <a href="#htmx-interactivity" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.htmx">"HTMX Partials"</a>
                     <a href="#icons-catalog" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.icons">"13,000+ Icons"</a>
-                    <a href="#ui-scaffolding" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.ui">"yav add (60+ UI)"</a>
+                    <a href="#ui-scaffolding" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.ui">"yav add (82 UI)"</a>
                     <a href="#asset-pipeline" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.brotli">"Brotli Pipeline"</a>
                     <a href="#ssg-export" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.ssg">"SSG Static Export"</a>
                     <a href="#docker-deployment" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.docker">"Docker & Multi-Cloud"</a>
