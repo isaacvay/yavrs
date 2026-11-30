@@ -19,7 +19,7 @@ pub fn DocsGettingStarted() -> Node {
                 </div>
                 <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.gs.1_1_title">"Zero Node.js dependency. Pure native Rust."</h2>
                 <p class="text-mute text-[15.5px] leading-relaxed" data-i18n="docs.gs.1_1_lede">
-                    "Yav is engineered to free full-stack web engineering from fragile JavaScript toolchains, npm cascades, and heavy hydration runtimes. All you need is standard Rust (1.75+)."
+                    "Yav is engineered to free full-stack web engineering from fragile JavaScript toolchains, npm cascades, and heavy hydration runtimes. All you need is standard Rust (1.88+)."
                 </p>
 
                 <div class="grid sm:grid-cols-2 gap-4 text-xs font-mono">
@@ -28,7 +28,7 @@ pub fn DocsGettingStarted() -> Node {
                             {render_icon("check-circle", IconSize::Sm, Some("w-3.5 h-3.5 text-ok"), None)}
                             <span data-i18n="docs.gs.req_t">"Required Prerequisite"</span>
                         </div>
-                        <p class="text-mute text-[11.5px]" data-i18n="docs.gs.req_d">"Rust stable (1.75+) installed via rustup.rs."</p>
+                        <p class="text-mute text-[11.5px]" data-i18n="docs.gs.req_d">"Rust stable (1.88+) installed via rustup.rs."</p>
                     </div>
                     <div class="plate p-4 bg-ink-2 space-y-1.5 border-l-2 border-l-oxide">
                         <div class="text-paper font-semibold flex items-center gap-2">
@@ -235,7 +235,7 @@ pub fn DocsGettingStarted() -> Node {
                     </div>
                     <div class="ide-status">
                         <span>"TOML · UTF-8 · package.yavml"</span>
-                        <span data-i18n="docs.gs.parser_ver">"Yav Engine Parser v0.1.7"</span>
+                        <span data-i18n="docs.gs.parser_ver">"Yav Engine Parser v0.2.0"</span>
                     </div>
                 </div>
 
@@ -291,7 +291,7 @@ pub fn DocsGettingStarted() -> Node {
             <section id="cli-toolbelt" class="space-y-6 scroll-mt-24">
                 <div class="sec-head">
                     <span class="n">"1.5"</span>
-                    <span class="t" data-i18n="docs.gs.1_5_sec">"Yav CLI Toolbelt (20 Production Commands)"</span>
+                    <span class="t" data-i18n="docs.gs.1_5_sec">"Yav CLI Toolbelt (26+ Production Commands)"</span>
                     <span class="sec-rule"></span>
                     <span class="r" data-i18n="docs.gs.1_5_r">"toolbelt"</span>
                 </div>
@@ -299,7 +299,7 @@ pub fn DocsGettingStarted() -> Node {
                 <p class="text-mute text-[15.5px] leading-relaxed">
                     <span data-i18n="docs.gs.1_5_lede1">"The "</span>
                     <code class="inline">"yav"</code>
-                    <span data-i18n="docs.gs.1_5_lede2">" binary replaces external task runners, migration managers, icon fetchers, container generators, and static site crawlers with 20 purpose-built subcommands."</span>
+                    <span data-i18n="docs.gs.1_5_lede2">" binary replaces external task runners, migration managers, icon fetchers, container generators, and static site crawlers with 26+ purpose-built subcommands."</span>
                 </p>
 
                 <div class="table-scroll pb-2">
@@ -416,6 +416,31 @@ pub fn DocsGettingStarted() -> Node {
                             <td class="text-paper font-semibold">"yav sitemap"</td>
                             <td class="text-dim">"--base-url <url>"</td>
                             <td data-i18n="docs.gs.c_map">"Scans routes and writes public/sitemap.xml and robots.txt"</td>
+                        </tr>
+                        <tr>
+                            <td class="text-paper font-semibold">"yav bench"</td>
+                            <td class="text-dim">"--output <file>, --json"</td>
+                            <td data-i18n="docs.gs.c_bnc">"Runs automated SSR, escaping, and router benchmarks with p50/p99 latency reporting"</td>
+                        </tr>
+                        <tr class="us">
+                            <td class="text-paper font-semibold">"yav docs"</td>
+                            <td class="text-dim">"--serve, --port 3030"</td>
+                            <td data-i18n="docs.gs.c_dcs">"Launches interactive Storybook component gallery, documentation server, and live playground"</td>
+                        </tr>
+                        <tr>
+                            <td class="text-paper font-semibold">"yav workspace"</td>
+                            <td class="text-dim">"init, list, build, check"</td>
+                            <td data-i18n="docs.gs.c_wsp">"Manages monorepo workspaces and crate dependency graphs across multi-package projects"</td>
+                        </tr>
+                        <tr class="us">
+                            <td class="text-paper font-semibold">"yav migrate"</td>
+                            <td class="text-dim">"<source> (nextjs, leptos, actix)"</td>
+                            <td data-i18n="docs.gs.c_mgr">"Analyzes and scaffolds automated migration from Next.js, Leptos, or Actix-web into Yav"</td>
+                        </tr>
+                        <tr>
+                            <td class="text-paper font-semibold">"yav generate admin"</td>
+                            <td class="text-dim">"<model>"</td>
+                            <td data-i18n="docs.gs.c_adm">"Scaffolds full-featured CRUD admin dashboard with typed filters, paginated tables, and audit logs"</td>
                         </tr>
                     </tbody>
                 </table>

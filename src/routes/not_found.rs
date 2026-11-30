@@ -46,7 +46,7 @@ pub async fn not_found(_req: Request) -> (StatusCode, yav::server::HtmlPage) {
                         <div class="p-5 code text-[12.5px] space-y-1 bg-[#070709]">
                             <div class="text-dim">"$ curl -I http://127.0.0.1:3000/unmatched-route"</div>
                             <div class="text-oxide">"HTTP/1.1 404 Not Found"</div>
-                            <div>"server: yav-server/0.1.7 (hyper/1.0 tokio/1.0)"</div>
+                            <div>"server: yav-server/0.2.0 (hyper/1.0 tokio/1.0)"</div>
                             <div>"x-router: RadixTreeLookup::Miss"</div>
                             <div>"content-type: text/html; charset=utf-8"</div>
                             <div class="pt-2 token-comment" data-i18n="err404.term_hint">"# Recommended action: jump to an active section below"</div>

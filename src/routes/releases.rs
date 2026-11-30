@@ -25,13 +25,80 @@ pub async fn releases(_req: Request) -> yav::server::HtmlPage {
 
                 // Timeline
                 <div class="space-y-12">
-                    // Release v0.1.7
+                    // Release v0.2.0
                     <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-ok">
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
-                                <span class="text-2xl font-bold font-mono text-paper">"v0.1.7"</span>
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.2.0"</span>
                                 <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-ok border border-rule" data-i18n="releases.tag.current">
                                     "CURRENT STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v020.date">"November 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v020.summary">
+                            "Major full-stack milestone release introducing smart incremental HMR with per-crate change detection, #[server] auto-generated fetch JS wrappers, #[derive(Model)] declarative ORM and #[transactional] macros, unified Auth layer (Session, JWT, Bearer, OIDC), PAdES PDF digital signatures, WebSocket pub/sub channels, DataLoader for GraphQL, resumable chunked uploads, lazy WASM islands, 6 new CLI commands (generate admin, bench, docs, workspace, migrate, page), and Tauri/Mobile/TUI targets."
+                        </p>
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="text-paper font-semibold font-mono uppercase tracking-wider text-[11px]" data-i18n="releases.highlights_lbl">
+                                "Highlights & Architectural Additions:"
+                            </div>
+                            <ul class="space-y-2 text-mute pl-4 list-disc">
+                                <li><strong class="text-paper" data-i18n="releases.v020.h1_t">"Smart Incremental HMR & Per-Crate Detection:"</strong><span data-i18n="releases.v020.h1_d">" Dev engine detects changed crates from file paths, running targeted cargo check -p for sub-second rebuilds. Enhanced live reload preserves cursor and selection state, synchronizes <meta> tags in real-time, and applies smooth DOM morphing transitions."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v020.h2_t">"Typed Server Actions, #[derive(Model)] ORM & #[transactional]:"</strong><span data-i18n="releases.v020.h2_d">" The #[server] macro generates typed client fetch wrappers ({fn_name}_fetch_js()) for transparent RPC. #[derive(Model)] generates fluent type-safe query builders with relation declarations (#[has_many], #[belongs_to]), accompanied by the #[transactional] macro for declarative DB transaction boundaries."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v020.h3_t">"Unified Auth, OIDC Discovery & PAdES PDF Signatures:"</strong><span data-i18n="releases.v020.h3_d">" Integrated AuthConfig supporting Session, JWT, Bearer strategies and per-user rate limiting, paired with full OpenID Connect discovery and token verification. Cryptographic PAdES PDF signer (PadesSigner) applying ISO 32000 ECDSA P-256 signatures over /ByteRange tables."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v020.h4_t">"Real-Time WebSockets, GraphQL DataLoader & Resumable Uploads:"</strong><span data-i18n="releases.v020.h4_d">" Named topic pub/sub broadcasting via WsChannels, GraphQL subscriptions, DataLoader<K,V> with automatic batching to eliminate N+1 queries, and resumable chunked uploads with LocalStorageBackend and image transformation pipelines."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v020.h5_t">"Lazy WASM Islands, RTL Layouts & DevTools Bridge:"</strong><span data-i18n="releases.v020.h5_d">" Lazy hydration for WASM islands with IntersectionObserver directives and inter-island event bus, complete i18n URL prefixing with RTL/LTR text direction detection, and built-in browser DevTools bridge (__YAV_DEVTOOLS__)."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v020.h6_t">"CLI Expansion to 26+ Commands & Monorepos:"</strong><span data-i18n="releases.v020.h6_d">" New commands: yav generate admin (scaffolds complete CRUD admin dashboards), yav bench (automated SSR/routing benchmark suite), yav docs --serve (interactive Storybook gallery), yav workspace (monorepo orchestration), yav migrate (Next.js/Leptos analyzer), and multiplatform deploy targets (Docker, Lambda, Tauri v2, Mobile WebView, TUI)."</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.2.0 · yav-cli 0.2.0"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.1.8
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.1.8"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v018.date">"November 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v018.summary">
+                            "Security and stability update removing inline event handlers in favor of delegated data-* attributes for strict CSP compatibility, fixing HTML minification around <pre> blocks, ensuring deterministic SignalScope JSON serialization, and cleaning obsolete limitations."
+                        </p>
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="text-paper font-semibold font-mono uppercase tracking-wider text-[11px]" data-i18n="releases.highlights_lbl">
+                                "Highlights & Architectural Additions:"
+                            </div>
+                            <ul class="space-y-2 text-mute pl-4 list-disc">
+                                <li><strong class="text-paper" data-i18n="releases.v018.h1_t">"Strict CSP Policy Compliance:"</strong><span data-i18n="releases.v018.h1_d">" All built-in UI components transition from inline onclick handlers to delegated data-* attributes, enabling zero-unsafe-inline Content Security Policies."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v018.h2_t">"HTML Minifier <pre> Tag Preservation:"</strong><span data-i18n="releases.v018.h2_d">" Reordered tag detection ahead of whitespace collapsing in yav_build::minify_html, guaranteeing that preformatted code blocks preserve indentation and whitespace verbatim."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v018.h3_t">"Deterministic Signal Serialization & Escaping:"</strong><span data-i18n="releases.v018.h3_d">" SignalScope::render() now uses insertion-ordered serialization instead of unordered maps for deterministic SSR output, paired with unified \\u003C script escaping in WASM islands."</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.1.8 · yav-cli 0.1.8"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.1.7
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.1.7"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
                                 </span>
                             </div>
                             <span class="text-xs font-mono text-dim" data-i18n="releases.v017.date">"November 2026"</span>

@@ -719,7 +719,7 @@ pub fn DocsServer() -> Node {
                     <div class="p-6 code space-y-1.5 overflow-x-auto text-[13px] bg-[#0b0b0d]">
                         <div class="token-comment">"# 1. Enable opt-in features in Cargo.toml (zero runtime overhead if unused)"</div>
                         <div><span class="token-keyword">"[dependencies]"</span></div>
-                        <div>"yav = { "<span class="token-attr">"version"</span>" = "<span class="token-string">"\"0.1.7\""</span>", "<span class="token-attr">"features"</span>" = ["<span class="token-string">"\"sqlite\""</span>", "<span class="token-string">"\"durable-jobs\""</span>", "<span class="token-string">"\"smtp\""</span>", "<span class="token-string">"\"tagged-cache\""</span>"] }"</div>
+                        <div>"yav = { "<span class="token-attr">"version"</span>" = "<span class="token-string">"\"0.2.0\""</span>", "<span class="token-attr">"features"</span>" = ["<span class="token-string">"\"sqlite\""</span>", "<span class="token-string">"\"durable-jobs\""</span>", "<span class="token-string">"\"smtp\""</span>", "<span class="token-string">"\"tagged-cache\""</span>"] }"</div>
                         <div class="pt-2 token-comment">"// 2. Consume real pooled drivers and background job queues"</div>
                         <div><span class="token-keyword">"use "</span>"yav::server::roadmap::persistence::"<span class="token-type">"SqliteDatabaseAdapter"</span>";"</div>
                         <div><span class="token-keyword">"use "</span>"yav::server::roadmap::jobs::"<span class="token-type">"SqliteJobQueue"</span>";"</div>

@@ -331,7 +331,7 @@ pub fn DocsComponents() -> Node {
                 </div>
                 <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.comp.2_6_title">"Write standard Rust loops directly inside RSX."</h2>
                 <p class="text-mute text-[15.5px] leading-relaxed">
-                    <span data-i18n="docs.comp.2_6_p1">"In Yav v0.1.7, you write standard Rust control flow directly inside "</span>
+                    <span data-i18n="docs.comp.2_6_p1">"In Yav v0.2.0, you write standard Rust control flow directly inside "</span>
                     <code class="inline">"rsx!"</code>
                     <span data-i18n="docs.comp.2_6_p2">" without needing closure wrappers or "</span>
                     <code class="inline">".iter().map(...)"</code>

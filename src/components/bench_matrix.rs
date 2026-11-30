@@ -77,7 +77,7 @@ pub fn BenchMatrix() -> Node {
                             <tr class="us matrix-row" data-cat="rust">
                                 <td class="font-bold text-paper flex items-center gap-2">
                                     <span class="dot dot-ok pulse-dot"></span>
-                                    "yav.rs 0.1.7"
+                                    "yav.rs 0.2.0"
                                 </td>
                                 <td class="text-paper">"Rust · Tokio 1.40"</td>
                                 <td class="text-dim">"Compiled RSX · Radix O(k)"</td>

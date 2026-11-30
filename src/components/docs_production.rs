@@ -211,7 +211,7 @@ pub fn DocsProduction() -> Node {
                         <div class="p-4 code overflow-x-auto text-[12.5px] space-y-1 bg-[#070709]">
                             <div class="token-comment">"# Run health audit on toolchains, tailwind, git, and port"</div>
                             <div><span class="text-oxide">"$ "</span>"yav doctor"</div>
-                            <div class="pt-2 text-ok text-[11px]">"✓ Rust toolchain: 1.75+ (stable)"</div>
+                            <div class="pt-2 text-ok text-[11px]">"✓ Rust toolchain: 1.88+ (stable)"</div>
                             <div class="text-ok text-[11px]">"✓ Manifest: package.yavml (valid)"</div>
                             <div class="text-ok text-[11px]">"✓ Standalone Tailwind binary cached"</div>
                             <div class="text-ok text-[11px]">"✓ Port 3000: available"</div>

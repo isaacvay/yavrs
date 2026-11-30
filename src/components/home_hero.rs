@@ -108,7 +108,7 @@ window.runHeroSpecAnimation = function() {
                     </div>
                     <a href="/docs" class="chip hover:border-[rgba(236,233,227,0.24)] transition-colors">
                         <span class="dot pulse-dot text-[#e0592f]"></span>
-                        <span data-i18n="hero.pill.engine">"v0.1.7 — Axum 0.8 · 82 UI Components · AI SDK & MCP"</span>
+                        <span data-i18n="hero.pill.engine">"v0.2.0 — Axum 0.8 · 82 UI Components · AI SDK & MCP"</span>
                     </a>
                 </div>
 

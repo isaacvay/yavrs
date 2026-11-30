@@ -16,7 +16,7 @@ pub fn DocsToc() -> Node {
                     <a href="#installation" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.prereq">"Prerequisites"</a>
                     <a href="#quickstart" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.quickstart">"Quickstart"</a>
                     <a href="#manifest-reference" class="block hover:text-paper transition-colors py-0.5">"package.yavml"</a>
-                    <a href="#cli-toolbelt" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.cli">"CLI Toolbelt (20 cmds)"</a>
+                    <a href="#cli-toolbelt" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.cli">"CLI Toolbelt (26+ cmds)"</a>
                     <a href="#rsx-syntax" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.rsx">"RSX Syntax & Loops"</a>
                     <a href="#component-patterns" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.props">"Component Props"</a>
                     <a href="#static-folding" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.folding">"Static VDOM Folding"</a>

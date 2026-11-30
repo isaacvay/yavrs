@@ -591,7 +591,7 @@ button.is-copied:hover svg {
                     <a href="/" class="flex items-center gap-2 sm:gap-2.5 shrink-0" aria-label="Yav home" data-i18n-aria-label="header.home_aria">
                         <img src="/public/favicon.svg" class="w-6 h-6 shrink-0" alt="" />
                         <span class="text-[15px] sm:text-[16px] font-semibold tracking-[-0.03em] text-paper">"yav"<span class="text-dim font-normal">".rs"</span></span>
-                        <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-oxide bg-oxide/10 border border-oxide/20 rounded">"v0.1.7"</span>
+                        <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-oxide bg-oxide/10 border border-oxide/20 rounded">"v0.2.0"</span>
                     </a>
 
                     <nav class="hidden lg:flex items-center gap-0.5 xl:gap-2" aria-label="Primary" data-i18n-aria-label="header.nav_aria">
@@ -730,7 +730,7 @@ button.is-copied:hover svg {
                                         {render_icon("git-branch", IconSize::Sm, Some("w-3.5 h-3.5 text-ok"), None)}
                                         <span data-i18n="mobile.card.releases.title">"Changelog"</span>
                                     </div>
-                                    <p class="text-[11px] text-mute" data-i18n="mobile.card.releases.desc">"v0.1.7 stable"</p>
+                                    <p class="text-[11px] text-mute" data-i18n="mobile.card.releases.desc">"v0.2.0 stable"</p>
                                 </a>
                                 <a href="/privacy" onclick="window.closeMobileNav()" class="p-3 plate bg-ink-2 hover:border-oxide/50 block space-y-1 transition-colors group">
                                     <div class="flex items-center gap-2 text-paper font-semibold group-hover:text-paper transition-colors">

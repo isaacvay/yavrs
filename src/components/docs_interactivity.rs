@@ -19,7 +19,7 @@ pub fn DocsInteractivity() -> Node {
                 </div>
                 <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.int.4_1_title">"Rich client interactivity without writing a line of JavaScript."</h2>
                 <p class="text-mute text-[15.5px] leading-relaxed">
-                    <span data-i18n="docs.int.4_1_p1">"Yav v0.1.7 introduces declarative "</span>
+                    <span data-i18n="docs.int.4_1_p1">"Yav v0.2.0 introduces declarative "</span>
                     <code class="inline">"yav:*"</code>
                     <span data-i18n="docs.int.4_1_p2">" attributes that wire accessible dialogs, drawers, copy buttons, synchronized tabs, global keyboard shortcuts, and live search filters powered by an ultra-compact (< 2.1 KB) micro-runtime."</span>
                 </p>
@@ -299,7 +299,7 @@ pub fn DocsInteractivity() -> Node {
                 </div>
                 <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.int.4_5_title">"8 built-in themes with cookie & localStorage persistence."</h2>
                 <p class="text-mute text-[15.5px] leading-relaxed" data-i18n="docs.int.4_5_lede">
-                    "Yav v0.1.7 features a complete zero-dependency multi-theme engine equipped with 8 pre-calibrated themes, instant switching, and compile-time anti-FOUC injection ensuring zero flash of unstyled theme on page reload."
+                    "Yav v0.2.0 features a complete zero-dependency multi-theme engine equipped with 8 pre-calibrated themes, instant switching, and compile-time anti-FOUC injection ensuring zero flash of unstyled theme on page reload."
                 </p>
 
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
