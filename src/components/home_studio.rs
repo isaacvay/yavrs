@@ -316,7 +316,7 @@ window.switchHeroTab = function(tab) {
                                 </div>
                                 <div id="hero-code-term" class="hidden">
                                     <div class="text-dim">"$ yav dev"</div>
-                                    <div class="pt-2">"  yav dev server  v0.2.0"</div>
+                                    <div class="pt-2">"  yav dev server  v0.2.5"</div>
                                     <div class="text-dim">"  ─────────────────────────────"</div>
                                     <div>"  tailwind   "<span class="token-string">"compiled"</span><span class="text-dim">"  48ms"</span></div>
                                     <div>"  rustc      "<span class="token-string">"ok"</span><span class="text-dim">"        1.9s"</span></div>

@@ -125,6 +125,7 @@ pub fn LangSwitcher() -> Node {
                     var map = {
                         '/': 'meta.title.home',
                         '/about': 'meta.title.about',
+                        '/book': 'meta.title.book',
                         '/docs': 'meta.title.docs',
                         '/benchmarks': 'meta.title.benchmarks',
                         '/components': 'meta.title.components',

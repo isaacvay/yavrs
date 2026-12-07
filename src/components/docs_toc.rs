@@ -39,7 +39,7 @@ pub fn DocsToc() -> Node {
                     <a href="#tree-shaking" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.shake">"SSR Tree-Shaking"</a>
                     <a href="#htmx-interactivity" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.htmx">"HTMX Partials"</a>
                     <a href="#icons-catalog" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.icons">"13,000+ Icons"</a>
-                    <a href="#ui-scaffolding" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.ui">"yav add (82 UI)"</a>
+                    <a href="#ui-scaffolding" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.ui">"yav add (117+ UI)"</a>
                     <a href="#asset-pipeline" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.brotli">"Brotli Pipeline"</a>
                     <a href="#ssg-export" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.ssg">"SSG Static Export"</a>
                     <a href="#docker-deployment" class="block hover:text-paper transition-colors py-0.5" data-i18n="docs.toc.docker">"Docker & Multi-Cloud"</a>

@@ -383,7 +383,7 @@ pub const ENTRIES: &[Entry] = &[
     ("comp.pill.5_8", "5.8 Navigation", "5.8 Navigation", "5.8 Navegación", "5.8 Navigation"),
     ("comp.pill.5_9", "5.9 Command Menu", "5.9 Menu Commandes", "5.9 Menú Comandos", "5.9 Befehlsmenü"),
     ("comp.pill.icons", "· 13,000+ icons", "· 13 000+ icônes", "· +13.000 iconos", "· 13.000+ Icons"),
-    ("comp.pill.prims", "82 primitives", "82 primitives", "82 primitivas", "82 Primitive"),
+    ("comp.pill.prims", "117+ primitives", "117+ primitives", "+117 primitivas", "117+ Primitive"),
 
     ("comp.side.5_1", "5.1 Buttons & Actions", "5.1 Boutons & actions", "5.1 Botones y acciones", "5.1 Buttons & Aktionen"),
     ("comp.side.5_10", "5.10 Vector Icon Explorer", "5.10 Explorateur d'icônes", "5.10 Explorador de iconos", "5.10 Vektor-Icon-Explorer"),
@@ -414,7 +414,7 @@ pub const ENTRIES: &[Entry] = &[
     ("comp.side.g6", "6. Enterprise & Visual", "6. Entreprise & visuel", "6. Empresarial y visual", "6. Enterprise & Visuals"),
     ("comp.side.rt_desc", "Every component compiles directly into native Rust RSX functions. No JavaScript bundle, instant First Contentful Paint.", "Chaque composant compile directement en fonctions Rust RSX natives. Zéro bundle JavaScript, affichage initial instantané.", "Cada componente compila directamente en funciones Rust RSX nativas. Sin paquete JavaScript y primer pintado instantáneo.", "Jede Komponente kompiliert direkt zu nativen Rust-RSX-Funktionen. Null JS-Bundle, sofortiger First Contentful Paint."),
     ("comp.side.rt_icons", "13,000+ Icons", "13 000+ icônes", "+13.000 iconos", "13.000+ Icons"),
-    ("comp.side.rt_prims", "82 Primitives", "82 primitives", "+82 primitivas", "82 Primitive"),
+    ("comp.side.rt_prims", "117+ Primitives", "117+ primitives", "+117 primitivas", "117+ Primitive"),
     ("comp.side.rt_title", "0 KB Client Runtime", "0 Ko runtime client", "0 KB runtime en cliente", "0 KB Client-Runtime"),
 
     // KPI StatCards

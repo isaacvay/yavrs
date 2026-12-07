@@ -1,5 +1,6 @@
 pub mod about;
 pub mod benchmarks;
+pub mod book;
 pub mod components;
 pub mod docs;
 pub mod faq;

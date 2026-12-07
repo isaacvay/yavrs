@@ -98,6 +98,14 @@ pub fn CommandPalette() -> Node {
                         <span class="font-mono text-[11px] text-dim">"/components"</span>
                     </a>
 
+                    <a href="/book" onclick="window.closeCmdPalette()" class="cmd-item flex items-center justify-between px-2.5 py-2 text-paper-2 hover:bg-[rgba(236,233,227,0.06)] hover:text-paper cursor-pointer transition-colors group rounded">
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-[11px] text-oxide group-hover:underline">"06"</span>
+                            <span class="font-medium" data-i18n="cmd.item.book">"Book & Interactive Tutorials"</span>
+                        </div>
+                        <span class="font-mono text-[11px] text-dim">"/book"</span>
+                    </a>
+
                     <a href="/showcase" onclick="window.closeCmdPalette()" class="cmd-item flex items-center justify-between px-2.5 py-2 text-paper-2 hover:bg-[rgba(236,233,227,0.06)] hover:text-paper cursor-pointer transition-colors group rounded">
                         <div class="flex items-center gap-2.5">
                             <span class="font-mono text-[11px] text-oxide group-hover:underline">"06"</span>

@@ -70,7 +70,7 @@ pub fn ComponentFeedback() -> Node {
                     <div class="space-y-3">
                         <p class="text-[13.5px] text-mute leading-relaxed">
                             <span data-i18n="comp.fb.modal_q1">"Are you sure you want to deploy build "</span>
-                            <strong class="text-paper font-mono">"v0.2.0-prod-58b2"</strong>
+                            <strong class="text-paper font-mono">"v0.2.5-prod-58b2"</strong>
                             <span data-i18n="comp.fb.modal_q2">" to the production cluster?"</span>
                         </p>
                         <div class="p-3 bg-sunk border border-[rgba(236,233,227,0.06)] font-mono text-[11.5px] text-dim space-y-1">

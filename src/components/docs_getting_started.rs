@@ -235,7 +235,7 @@ pub fn DocsGettingStarted() -> Node {
                     </div>
                     <div class="ide-status">
                         <span>"TOML · UTF-8 · package.yavml"</span>
-                        <span data-i18n="docs.gs.parser_ver">"Yav Engine Parser v0.2.0"</span>
+                        <span data-i18n="docs.gs.parser_ver">"Yav Engine Parser v0.2.5"</span>
                     </div>
                 </div>
 
@@ -314,8 +314,8 @@ pub fn DocsGettingStarted() -> Node {
                     <tbody>
                         <tr class="us">
                             <td class="text-paper font-semibold">"yav new <name>"</td>
-                            <td class="text-dim">"--check"</td>
-                            <td data-i18n="docs.gs.c_new">"Scaffolds a complete project with routes, layouts, and Tailwind (--check validates with cargo check)"</td>
+                            <td class="text-dim">"--check, --template <minimal|saas|ai-rag|docs>"</td>
+                            <td data-i18n="docs.gs.c_new">"Scaffolds a complete project or template starter (saas, ai-rag, docs) with routes, layouts, and Tailwind"</td>
                         </tr>
                         <tr>
                             <td class="text-paper font-semibold">"yav dev"</td>
@@ -349,18 +349,18 @@ pub fn DocsGettingStarted() -> Node {
                         </tr>
                         <tr>
                             <td class="text-paper font-semibold">"yav build"</td>
-                            <td class="text-dim">"--release"</td>
-                            <td data-i18n="docs.gs.c_bld">"Minifies CSS, fingerprints assets, pre-compresses Brotli/Gzip"</td>
+                            <td class="text-dim">"--release, --edge, --size-opt, --tree-shake-icons"</td>
+                            <td data-i18n="docs.gs.c_bld">"Minifies CSS, generates edge shims, fingerprints assets, pre-compresses Brotli/Gzip"</td>
                         </tr>
                         <tr class="us">
                             <td class="text-paper font-semibold">"yav g <type> <name>"</td>
-                            <td class="text-dim">"route, component, layout"</td>
-                            <td data-i18n="docs.gs.c_gen">"Generates boilerplate code adhering to Yav conventions (alias: yav generate)"</td>
+                            <td class="text-dim">"route, component, layout, admin, page"</td>
+                            <td data-i18n="docs.gs.c_gen">"Generates routes, components, CRUD admin dashboards, or AI pages (alias: yav generate)"</td>
                         </tr>
                         <tr>
                             <td class="text-paper font-semibold">"yav check"</td>
-                            <td class="text-dim">"—"</td>
-                            <td data-i18n="docs.gs.c_chk">"Validates project manifest, checks Tailwind CSS assets, and runs cargo check"</td>
+                            <td class="text-dim">"--zero-js"</td>
+                            <td data-i18n="docs.gs.c_chk">"Validates manifest, Tailwind CSS, cargo check, and enforces zero client-JS with --zero-js"</td>
                         </tr>
                         <tr class="us">
                             <td class="text-paper font-semibold">"yav test"</td>
@@ -409,8 +409,8 @@ pub fn DocsGettingStarted() -> Node {
                         </tr>
                         <tr>
                             <td class="text-paper font-semibold">"yav db <action>"</td>
-                            <td class="text-dim">"init, new <name>, status"</td>
-                            <td data-i18n="docs.gs.c_db">"Timestamped SQL database migrations management and .env initialization"</td>
+                            <td class="text-dim">"init, new, diff, status, migrate, rollback, seed"</td>
+                            <td data-i18n="docs.gs.c_db">"Native SQLite/PostgreSQL migrations, live schema introspection diff, and .env setup"</td>
                         </tr>
                         <tr class="us">
                             <td class="text-paper font-semibold">"yav sitemap"</td>

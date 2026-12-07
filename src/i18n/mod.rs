@@ -6,6 +6,7 @@
 
 mod arch;
 mod bench;
+mod book;
 mod comp;
 mod docs;
 mod home;
@@ -30,6 +31,7 @@ pub fn all_sections() -> &'static [&'static [Entry]] {
         home::ENTRIES,
         arch::ENTRIES,
         bench::ENTRIES,
+        book::ENTRIES,
         pages::ENTRIES,
         comp::ENTRIES,
         docs::ENTRIES,
@@ -542,6 +544,7 @@ mod tests {
         for dyn_key in [
             "meta.title.home",
             "meta.title.about",
+            "meta.title.book",
             "meta.title.docs",
             "meta.title.benchmarks",
             "meta.title.components",

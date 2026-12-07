@@ -49,20 +49,20 @@ window.selectCrate = function(crateId, skipScroll) {
         },
         'cli': {
             name: 'yav-cli',
-            badge: t('arch.crates.c_cli.badge', 'Tier 03 — Developer Toolchain (20 Cmds)'),
+            badge: t('arch.crates.c_cli.badge', 'Tier 03 — Developer Toolchain (26+ Cmds)'),
             file: 'crates/yav-cli/src/main.rs',
-            desc: t('arch.crates.c_cli.desc', 'Unified developer toolbelt with 20 commands: rapid project scaffolding, live reload server with WebSocket swap, standalone Tailwind JIT, SQLite/Postgres migrations (yav db) with SHA-256 journal, static site export (yav export), system diagnostics (yav doctor), route table inspection (yav routes), and cloud deploy generators.'),
+            desc: t('arch.crates.c_cli.desc', 'Unified developer toolbelt with 26+ commands: rapid project scaffolding (--template minimal|saas|ai-rag|docs), per-crate HMR with isolated ready URL, standalone Tailwind JIT with yav-ui safelist, native SQLite/Postgres migrations & live diff (yav db), zero-JS checks (yav check --zero-js), SSG export (yav export), diagnostics (yav doctor), route inspection (yav routes), benchmarking (yav bench), Storybook (yav docs), workspaces, migration analyzer, and cloud deploy generators.'),
             deps: 'clap, notify, tokio, reqwest',
-            code: '// yav-cli: Unified developer terminal suite\n$ yav dev               # Start live reload daemon + Tailwind watcher\n$ yav db migrate        # Execute SQL migrations with SHA-256 journal\n$ yav export            # Static Site Generation (SSG) to dist/\n$ yav doctor            # Full local system & toolchain diagnostic audit',
-            codeHtml: '<span class="token-comment">// yav-cli: Unified developer terminal suite</span>\n<span class="token-keyword">$</span> yav dev               <span class="token-comment"># Start live reload daemon + Tailwind watcher</span>\n<span class="token-keyword">$</span> yav db migrate        <span class="token-comment"># Execute SQL migrations with SHA-256 journal</span>\n<span class="token-keyword">$</span> yav export            <span class="token-comment"># Static Site Generation (SSG) to dist/</span>\n<span class="token-keyword">$</span> yav doctor            <span class="token-comment"># Full local system &amp; toolchain diagnostic audit</span>'
+            code: '// yav-cli: Unified developer terminal suite\n$ yav dev               # Start live reload daemon + Tailwind watcher\n$ yav db diff && yav db migrate  # Live schema diff & native Rust migrations\n$ yav export            # Static Site Generation (SSG) to dist/\n$ yav doctor            # Full local system & toolchain diagnostic audit',
+            codeHtml: '<span class="token-comment">// yav-cli: Unified developer terminal suite</span>\n<span class="token-keyword">$</span> yav dev               <span class="token-comment"># Start live reload daemon + Tailwind watcher</span>\n<span class="token-keyword">$</span> yav db diff &amp;&amp; yav db migrate  <span class="token-comment"># Live schema diff &amp; native Rust migrations</span>\n<span class="token-keyword">$</span> yav export            <span class="token-comment"># Static Site Generation (SSG) to dist/</span>\n<span class="token-keyword">$</span> yav doctor            <span class="token-comment"># Full local system &amp; toolchain diagnostic audit</span>'
         },
         'ui': {
             name: 'yav-ui',
-            badge: t('arch.crates.c_ui.badge', 'Tier 03 — 82 Enterprise Components & Themes'),
+            badge: t('arch.crates.c_ui.badge', 'Tier 03 — 117+ Enterprise Components & Themes'),
             file: 'crates/yav-ui/src/lib.rs',
-            desc: t('arch.crates.c_ui.desc', 'Library of 82 enterprise UI primitives: server-rendered SVG Charts (Line, Bar, Donut, Sparkline, Heatmap, Sankey, Radar), DataGrid, KanbanBoard with O(1) LexoRank, FlowCanvas node graph with live Bézier curve rerouting, in-app DevTools HUD, Calendar, reactive Spreadsheet formula engine, 3D ModelViewer, and 8 design themes.'),
+            desc: t('arch.crates.c_ui.desc', 'Library of 117+ enterprise UI components across 58 modules: server-rendered SVG Charts (Line, Bar, Donut, Sparkline, Heatmap, Sankey, Radar), DataGrid, KanbanBoard with O(1) LexoRank, FlowCanvas, SaaS & FormGroup bindings, CommandPalette, FormModal, Spreadsheet, 3D ModelViewer, and 8 semantic design themes.'),
             deps: 'yav-core, yav-macros, yav-icons',
-            code: '// yav-ui: 82 enterprise UI components\nuse yav::ui::charts::{LineChart, DonutChart};\nuse yav::ui::kanban::KanbanBoard;\nuse yav::ui::model_viewer_3d::ModelViewer3D;\n\nrsx! {\n    <LineChart id="perf" series={perf_data} />\n    <KanbanBoard id="sprint" drop_url="/api/move" />\n    <ModelViewer3D shape="cube" orbit_controls=true />\n}',
+            code: '// yav-ui: 117+ enterprise UI components\nuse yav::ui::charts::{LineChart, DonutChart};\nuse yav::ui::kanban::KanbanBoard;\nuse yav::ui::model_viewer_3d::ModelViewer3D;\n\nrsx! {\n    <LineChart id="perf" series={perf_data} />\n    <KanbanBoard id="sprint" drop_url="/api/move" />\n    <ModelViewer3D shape="cube" orbit_controls=true />\n}',
             codeHtml: '<span class="token-comment">// yav-ui: 60+ enterprise UI components</span>\n<span class="token-keyword">use</span> yav::ui::charts::{<span class="token-type">LineChart</span>, <span class="token-type">DonutChart</span>};\n<span class="token-keyword">use</span> yav::ui::kanban::<span class="token-type">KanbanBoard</span>;\n<span class="token-keyword">use</span> yav::ui::model_viewer_3d::<span class="token-type">ModelViewer3D</span>;\n\n<span class="token-macro">rsx!</span> {\n    <span class="token-tag">&lt;LineChart</span> <span class="token-attr">id</span>=<span class="token-string">"perf"</span> <span class="token-attr">series</span>={<span class="token-var">perf_data</span>} <span class="token-tag">/&gt;</span>\n    <span class="token-tag">&lt;KanbanBoard</span> <span class="token-attr">id</span>=<span class="token-string">"sprint"</span> <span class="token-attr">drop_url</span>=<span class="token-string">"/api/move"</span> <span class="token-tag">/&gt;</span>\n    <span class="token-tag">&lt;ModelViewer3D</span> <span class="token-attr">shape</span>=<span class="token-string">"cube"</span> <span class="token-attr">orbit_controls</span>=<span class="token-bool">true</span> <span class="token-tag">/&gt;</span>\n}'
         },
         'icons': {
@@ -273,7 +273,7 @@ window.addEventListener('yav:langchange', function() {
                             <div class="flex items-center gap-3 pl-1">
                                 {render_icon("box", IconSize::Sm, Some("w-4 h-4 text-dim group-hover:text-oxide"), None)}
                                 <div>
-                                    <span class="text-[10px] text-dim block tracking-wider uppercase" data-i18n="arch.crates.c_ui.tier">"Tier 03 · 82 Primitives"</span>
+                                    <span class="text-[10px] text-dim block tracking-wider uppercase" data-i18n="arch.crates.c_ui.tier">"Tier 03 · 117+ Components"</span>
                                     <span class="font-semibold text-paper text-[14px] group-hover:text-oxide">"yav-ui"</span>
                                 </div>
                             </div>
@@ -294,7 +294,7 @@ window.addEventListener('yav:langchange', function() {
                                     <span class="font-semibold text-paper text-[14px] group-hover:text-oxide">"yav-cli"</span>
                                 </div>
                             </div>
-                            <span class="label text-[10.5px]" data-i18n="arch.crates.c_cli.tag">"20 commands"</span>
+                            <span class="label text-[10.5px]" data-i18n="arch.crates.c_cli.tag">"26+ commands"</span>
                         </button>
                     </div>
 

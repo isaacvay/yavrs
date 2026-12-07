@@ -50,7 +50,7 @@ pub fn ComponentBadges() -> Node {
                             <span data-i18n="comp.badge.c2">"Hot reload :35729"</span>
                         </span>
                         <span class="chip font-mono">
-                            "v0.2.0-release"
+                            "v0.2.5-release"
                         </span>
                         <span class="chip font-mono text-dim" data-i18n="comp.badge.c4">
                             "0 KB hydration"

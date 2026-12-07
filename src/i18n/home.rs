@@ -84,7 +84,7 @@ pub const ENTRIES: &[Entry] = &[
 
     // Ecosystem cards
     ("eco.badge", "Ecosystem", "Écosystème", "Ecosistema", "Ökosystem"),
-    ("eco.c1.chip", "82 primitives", "82 primitives", "82 primitivas", "82 Primitive"),
+    ("eco.c1.chip", "117+ primitives", "117+ primitives", "+117 primitivas", "117+ Primitive"),
     ("eco.c1.desc", "Charts, DataGrid, Kanban with LexoRank, FlowCanvas, 8 Themes, 3D Wireframe Mesh, and KPI StatCards baked directly into the compiler.", "Graphiques, DataGrid, Kanban LexoRank, FlowCanvas, 8 thèmes, maillage 3D filaire et cartes KPI intégrés directement au compilateur.", "Gráficos, DataGrid, Kanban con LexoRank, FlowCanvas, 8 temas, malla 3D y StatCards KPI integrados en el compilador.", "Diagramme, DataGrid, Kanban mit LexoRank, FlowCanvas, 8 Themes, 3D-Mesh und KPI-StatCards direkt im Compiler verankert."),
     ("eco.c1.link", "Browse catalog →", "Parcourir le catalogue →", "Explorar catálogo →", "Katalog ansehen →"),
     ("eco.c1.title", "UI Primitives", "Primitives UI", "Primitivas UI", "UI-Primitive"),
@@ -113,9 +113,9 @@ pub const ENTRIES: &[Entry] = &[
     ("hero.fig1.title", "FIG. 01 — REQUEST LIFECYCLE", "FIG. 01 — CYCLE DE REQUÊTE", "FIG. 01 — CICLO DE PETICIÓN", "ABB. 01 — REQUEST-LEBENSZYKLUS"),
     ("hero.fig1.wire", "chunked wire", "flux réseau", "flujo de red", "Netzwerk-Stream"),
     ("hero.fig1.zero_alloc", "0 alloc · 0 vdom", "0 alloc · 0 vdom", "0 alloc · 0 vdom", "0 Alloc · 0 VDOM"),
-    ("hero.pill.engine", "v0.2.0 — Axum 0.8 · 82 UI Components · AI SDK & MCP", "v0.2.0 — Axum 0.8 · 82 composants UI · SDK IA & MCP", "v0.2.0 — Axum 0.8 · 82 componentes UI · SDK IA y MCP", "v0.2.0 — Axum 0.8 · 82 UI-Komponenten · KI-SDK & MCP"),
+    ("hero.pill.engine", "v0.2.5 — Axum 0.8 · 117+ UI Components · AI SDK & MCP", "v0.2.5 — Axum 0.8 · 117+ composants UI · SDK IA & MCP", "v0.2.5 — Axum 0.8 · +117 componentes UI · SDK IA y MCP", "v0.2.5 — Axum 0.8 · 117+ UI-Komponenten · KI-SDK & MCP"),
     ("hero.strip.title", "Click to replay spec metrics animation", "Cliquer pour rejouer l'animation des métriques", "Haz clic para repetir la animación de métricas", "Klicken zum Wiederholen der Metrik-Animation"),
-    ("hero.subtitle.bold", "Compiled RSX templates, 82 UI components, AI SDK & MCP, and Tailwind — in one native binary.", "Templates RSX compilés, 82 composants UI, SDK IA & MCP et Tailwind — dans un seul binaire natif.", "Plantillas RSX compiladas, 82 componentes UI, SDK de IA y MCP, y Tailwind: todo en un binario nativo.", "Kompilierte RSX-Templates, 82 UI-Komponenten, KI-SDK & MCP sowie Tailwind — in einem nativen Binary."),
+    ("hero.subtitle.bold", "Compiled RSX templates, 117+ UI components, AI SDK & MCP, and Tailwind — in one native binary.", "Templates RSX compilés, 117+ composants UI, SDK IA & MCP et Tailwind — dans un seul binaire natif.", "Plantillas RSX compiladas, +117 componentes UI, SDK de IA y MCP, y Tailwind: todo en un binario nativo.", "Kompilierte RSX-Templates, 117+ UI-Komponenten, KI-SDK & MCP sowie Tailwind — in einem nativen Binary."),
     ("hero.subtitle.rest", " No Node. No npm. No hydration tax. Just Axum 0.8, Tokio and the Rust compiler doing what they do best.", " Sans Node. Sans npm. Sans hydratation. Juste Axum 0.8, Tokio et rustc qui excellent ensemble.", " Sin Node. Sin npm. Sin hidratación. Solo Axum 0.8, Tokio y el compilador Rust haciendo lo que mejor saben.", " Kein Node. Kein npm. Keine Hydrierung. Nur Axum 0.8, Tokio und der Rust-Compiler in Bestform."),
     ("hero.tagline", "A web framework for Rust", "Un framework web pour Rust", "Un framework web para Rust", "Ein Web-Framework für Rust"),
     ("hero.title.line1", "Fast by nature.", "Rapide par nature.", "Rápido por naturaleza.", "Schnell von Natur aus."),

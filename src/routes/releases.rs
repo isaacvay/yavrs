@@ -25,13 +25,120 @@ pub async fn releases(_req: Request) -> yav::server::HtmlPage {
 
                 // Timeline
                 <div class="space-y-12">
-                    // Release v0.2.0
+                    // Release v0.2.5
                     <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-ok">
                         <div class="flex flex-wrap items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
-                                <span class="text-2xl font-bold font-mono text-paper">"v0.2.0"</span>
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.2.5"</span>
                                 <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-ok border border-rule" data-i18n="releases.tag.current">
                                     "CURRENT STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v025.date">"December 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v025.summary">
+                            "Full-stack polish and production resilience release adding native MultipartForm uploads up to 10 MB, FormGroup PRG feedback auto-binding with aria-invalid, Session::rotate_id session fixation protection, native PostgreSQL CLI migrations runner, SQLite PRAGMA live schema introspection in yav db diff, batch Model::eager_load_<relation> (eliminating N+1 queries), LiveQuery mutation hooks, .yav route frontmatter HTTP verbs, scoped loading.rs streaming fallbacks, and AssetManifest::head_links_html."
+                        </p>
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="text-paper font-semibold font-mono uppercase tracking-wider text-[11px]" data-i18n="releases.highlights_lbl">
+                                "Highlights & Architectural Additions:"
+                            </div>
+                            <ul class="space-y-2 text-mute pl-4 list-disc">
+                                <li><strong class="text-paper" data-i18n="releases.v025.h1_t">"Multipart Uploads, Auto-Binding & Session Fixation Guard:"</strong><span data-i18n="releases.v025.h1_d">" MultipartForm FromRequest extractor (up to 10 MB UploadedFile), FormFeedback with FormGroup::bind / bound_input preserving PRG values and aria-invalid states, plus Session::rotate_id, login_user, and logout against session fixation."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v025.h2_t">"Live DB Introspection, PostgreSQL Runner, Eager Loading & LiveQuery:"</strong><span data-i18n="releases.v025.h2_d">" Native Rust PostgreSQL CLI runner (PostgresDatabaseAdapter), live SQLite PRAGMA table_info diffing generating UNIQUE INDEX and foreign keys, batch Model::eager_load_<relation> avoiding N+1 queries, and LiveQuery hooks (insert_live, update_live, delete_live)."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v025.h3_t">".yav Route Actions, Streaming loading.rs & AssetManifest::head_links_html:"</strong><span data-i18n="releases.v025.h3_d">" .yav route frontmatter auto-mounts post/put/delete/patch handlers, scoped loading.rs / _loading.rs wraps routes with StreamingHtml fallbacks, exact frontmatter compile line numbers, and AssetManifest::head_links_html / preload_links_html."</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.2.5 · yav-cli 0.2.5"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.2.4
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.2.4"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v024.date">"December 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v024.summary">
+                            "Zero-dependency native Rust SQLite migration runner, AST-based incremental yav db diff, full compilable --template starters (saas, ai-rag, docs), scoped error.rs HTTP 5xx boundaries, ORM pagination helpers, transport-agnostic in-process dispatch, PRG validation redirects, and automatic scoped <style> deduplication."
+                        </p>
+                        <div class="space-y-3 font-sans text-xs">
+                            <div class="text-paper font-semibold font-mono uppercase tracking-wider text-[11px]" data-i18n="releases.highlights_lbl">
+                                "Highlights & Architectural Additions:"
+                            </div>
+                            <ul class="space-y-2 text-mute pl-4 list-disc">
+                                <li><strong class="text-paper" data-i18n="releases.v024.h1_t">"Native SQLite Migrations & AST Schema Diff:"</strong><span data-i18n="releases.v024.h1_d">" yav db migrate/rollback/seed execute SQLite natively via SqliteDatabaseAdapter without external binaries; yav db diff parses #[derive(Model)] with syn to emit incremental ALTER TABLE migrations."</span></li>
+                                <li><strong class="text-paper" data-i18n="releases.v024.h2_t">"Compilable Starters, Scoped Error Boundaries & In-Process Dispatch:"</strong><span data-i18n="releases.v024.h2_d">" Full saas, ai-rag, and docs starters via yav new --template, scoped error.rs boundaries for .yav/.rsx routes, Model::paginate pagination, YavApp::dispatch_in_process, and <style data-yav-scoped> deduplication."</span></li>
+                            </ul>
+                        </div>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.2.4 · yav-cli 0.2.4"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.2.3
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.2.3"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v023.date">"December 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v023.summary">
+                            "Single-file .yav component ergonomics (<slot /> expansion and scoped .yav-s-<hash> CSS), ValidatedForm<T> and PersistentJobQueue with retry/dead-letter handling, semantic design tokens, CommandPalette and FormModal composites, automatic yav-ui Tailwind safelisting, yav check --zero-js, and yav new --template."
+                        </p>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.2.3 · yav-cli 0.2.3"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.2.1 & v0.2.2
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.2.1 – v0.2.2"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
+                                </span>
+                            </div>
+                            <span class="text-xs font-mono text-dim" data-i18n="releases.v022.date">"December 2026"</span>
+                        </div>
+                        <p class="text-mute text-[14.5px] leading-relaxed" data-i18n="releases.v022.summary">
+                            "Expanded yav-ui to 117+ components across 58 modules with 14 new SaaS enterprise primitives (AvatarGroup, StatusDot, QuotaBar, KeyValueList, PricingTable, NotificationCenter, ActivityFeed, TreeView, etc.), delivered full-stack saas-tracker SQLite demo, true 0 B JS tree-shaking on static pages, automatic X-CSRF-Token forwarding across micro-actions, real ImageTransformPipeline resizing, and an isolated ready URL banner in yav dev."
+                        </p>
+                        <div class="pt-4 border-t border-rule flex flex-wrap items-center justify-between text-xs font-mono text-dim gap-2">
+                            <span>"crates.io: yav 0.2.2 · yav-cli 0.2.2"</span>
+                            <a href="https://github.com/isaacvay/yav.rs/releases" target="_blank" rel="noreferrer" class="text-oxide hover:underline" data-i18n="releases.view_github">
+                                "View GitHub Release →"
+                            </a>
+                        </div>
+                    </section>
+
+                    // Release v0.2.0
+                    <section class="plate p-6 sm:p-8 bg-ink-2 space-y-6 relative border-l-2 border-l-oxide">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl font-bold font-mono text-paper">"v0.2.0"</span>
+                                <span class="px-2.5 py-0.5 text-[11px] font-mono font-semibold bg-sunk text-dim border border-rule" data-i18n="releases.tag.stable">
+                                    "STABLE"
                                 </span>
                             </div>
                             <span class="text-xs font-mono text-dim" data-i18n="releases.v020.date">"November 2026"</span>

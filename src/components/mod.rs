@@ -47,6 +47,8 @@ pub mod bench_charts;
 pub mod bench_simulator;
 pub mod bench_matrix;
 pub mod bench_reproduce;
+pub mod book_lessons;
+pub mod book_sidebar;
 
 pub use arch_concurrency::*;
 pub use arch_crates::*;
@@ -95,3 +97,5 @@ pub use bench_charts::*;
 pub use bench_simulator::*;
 pub use bench_matrix::*;
 pub use bench_reproduce::*;
+pub use book_lessons::*;
+pub use book_sidebar::*;

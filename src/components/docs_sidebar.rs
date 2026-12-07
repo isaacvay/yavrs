@@ -32,7 +32,7 @@ pub fn DocsSidebar() -> Node {
                         <a href="#quickstart" class="doc-nav-item" data-i18n="docs.side.1_2">"1.2 Quickstart & Dev Server"</a>
                         <a href="#project-anatomy" class="doc-nav-item" data-i18n="docs.side.1_3">"1.3 Project Anatomy"</a>
                         <a href="#manifest-reference" class="doc-nav-item" data-i18n="docs.side.1_4">"1.4 package.yavml Manifest"</a>
-                        <a href="#cli-toolbelt" class="doc-nav-item" data-i18n="docs.side.1_5">"1.5 Yav CLI Toolbelt (20 cmds)"</a>
+                        <a href="#cli-toolbelt" class="doc-nav-item" data-i18n="docs.side.1_5">"1.5 Yav CLI Toolbelt (26+ cmds)"</a>
                     </div>
                 </div>
 
@@ -87,7 +87,7 @@ pub fn DocsSidebar() -> Node {
                         <a href="#tree-shaking" class="doc-nav-item" data-i18n="docs.side.4_6">"4.6 SSR Tree-Shaking Runtimes"</a>
                         <a href="#htmx-interactivity" class="doc-nav-item" data-i18n="docs.side.4_7">"4.7 HTMX & Partial Fragments"</a>
                         <a href="#icons-catalog" class="doc-nav-item" data-i18n="docs.side.4_8">"4.8 13,000+ Icon System"</a>
-                        <a href="#ui-scaffolding" class="doc-nav-item" data-i18n="docs.side.4_9">"4.9 yav add (82 Primitives)"</a>
+                        <a href="#ui-scaffolding" class="doc-nav-item" data-i18n="docs.side.4_9">"4.9 yav add (117+ UI)"</a>
                     </div>
                 </div>
 

@@ -3,6 +3,7 @@
 use yav::prelude::*;
 use yav::icons::{render_icon, IconSize};
 use crate::components::*;
+use crate::components::{CommandPalette, CommandPaletteProps};
 use crate::i18n::get_i18n_json;
 
 #[derive(Clone, Default)]
@@ -591,7 +592,7 @@ button.is-copied:hover svg {
                     <a href="/" class="flex items-center gap-2 sm:gap-2.5 shrink-0" aria-label="Yav home" data-i18n-aria-label="header.home_aria">
                         <img src="/public/favicon.svg" class="w-6 h-6 shrink-0" alt="" />
                         <span class="text-[15px] sm:text-[16px] font-semibold tracking-[-0.03em] text-paper">"yav"<span class="text-dim font-normal">".rs"</span></span>
-                        <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-oxide bg-oxide/10 border border-oxide/20 rounded">"v0.2.0"</span>
+                        <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-oxide bg-oxide/10 border border-oxide/20 rounded">"v0.2.5"</span>
                     </a>
 
                     <nav class="hidden lg:flex items-center gap-0.5 xl:gap-2" aria-label="Primary" data-i18n-aria-label="header.nav_aria">
@@ -600,6 +601,7 @@ button.is-copied:hover svg {
                         <a href="/docs" data-nav="" class="nav-link"><span class="idx">"03"</span><span data-i18n="nav.docs">"Docs"</span></a>
                         <a href="/benchmarks" data-nav="" class="nav-link"><span class="idx">"04"</span><span data-i18n="nav.benchmarks">"Benchmarks"</span></a>
                         <a href="/components" data-nav="" class="nav-link"><span class="idx">"05"</span><span data-i18n="nav.components">"Components"</span></a>
+                        <a href="/book" data-nav="" class="nav-link"><span class="idx">"06"</span><span data-i18n="nav.book">"Book"</span></a>
                     </nav>
 
                     <div class="self-stretch flex items-center gap-1.5 sm:gap-2">
@@ -702,6 +704,13 @@ button.is-copied:hover svg {
                                     </span>
                                     <span class="text-dim text-xs group-hover:text-oxide transition-colors">"→"</span>
                                 </a>
+                                <a href="/book" onclick="window.closeMobileNav()" data-nav="" class="flex items-center justify-between px-3.5 py-3 rounded plate bg-ink-2 hover:border-oxide/50 text-[14px] text-paper transition-colors group">
+                                    <span class="flex items-center gap-3">
+                                        <span class="font-mono text-[11px] text-oxide">"06"</span>
+                                        <span class="font-medium" data-i18n="mobile.nav.book">"Interactive Book & Live Results"</span>
+                                    </span>
+                                    <span class="text-dim text-xs group-hover:text-oxide transition-colors">"→"</span>
+                                </a>
                             </div>
                         </div>
 
@@ -730,7 +739,7 @@ button.is-copied:hover svg {
                                         {render_icon("git-branch", IconSize::Sm, Some("w-3.5 h-3.5 text-ok"), None)}
                                         <span data-i18n="mobile.card.releases.title">"Changelog"</span>
                                     </div>
-                                    <p class="text-[11px] text-mute" data-i18n="mobile.card.releases.desc">"v0.2.0 stable"</p>
+                                    <p class="text-[11px] text-mute" data-i18n="mobile.card.releases.desc">"v0.2.5 stable"</p>
                                 </a>
                                 <a href="/privacy" onclick="window.closeMobileNav()" class="p-3 plate bg-ink-2 hover:border-oxide/50 block space-y-1 transition-colors group">
                                     <div class="flex items-center gap-2 text-paper font-semibold group-hover:text-paper transition-colors">
@@ -859,6 +868,7 @@ button.is-copied:hover svg {
                                 <li><a href="/docs" class="ulink" data-i18n="nav.docs">"Docs"</a></li>
                                 <li><a href="/benchmarks" class="ulink" data-i18n="nav.benchmarks">"Benchmarks"</a></li>
                                 <li><a href="/components" class="ulink" data-i18n="nav.components">"Components"</a></li>
+                                <li><a href="/book" class="ulink" data-i18n="nav.book">"Book"</a></li>
                                 <li><a href="/showcase" class="ulink" data-i18n="footer.link.showcase">"Showcase"</a></li>
                                 <li><a href="/faq" class="ulink" data-i18n="footer.link.faq">"Why Yav / FAQ"</a></li>
                                 <li><a href="/releases" class="ulink" data-i18n="footer.link.releases">"Changelog"</a></li>

@@ -19,7 +19,7 @@ pub fn DocsInteractivity() -> Node {
                 </div>
                 <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.int.4_1_title">"Rich client interactivity without writing a line of JavaScript."</h2>
                 <p class="text-mute text-[15.5px] leading-relaxed">
-                    <span data-i18n="docs.int.4_1_p1">"Yav v0.2.0 introduces declarative "</span>
+                    <span data-i18n="docs.int.4_1_p1">"Yav v0.2.5 introduces declarative "</span>
                     <code class="inline">"yav:*"</code>
                     <span data-i18n="docs.int.4_1_p2">" attributes that wire accessible dialogs, drawers, copy buttons, synchronized tabs, global keyboard shortcuts, and live search filters powered by an ultra-compact (< 2.1 KB) micro-runtime."</span>
                 </p>
@@ -299,7 +299,7 @@ pub fn DocsInteractivity() -> Node {
                 </div>
                 <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.int.4_5_title">"8 built-in themes with cookie & localStorage persistence."</h2>
                 <p class="text-mute text-[15.5px] leading-relaxed" data-i18n="docs.int.4_5_lede">
-                    "Yav v0.2.0 features a complete zero-dependency multi-theme engine equipped with 8 pre-calibrated themes, instant switching, and compile-time anti-FOUC injection ensuring zero flash of unstyled theme on page reload."
+                    "Yav v0.2.5 features a complete zero-dependency multi-theme engine equipped with 8 pre-calibrated themes, instant switching, and compile-time anti-FOUC injection ensuring zero flash of unstyled theme on page reload."
                 </p>
 
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
@@ -548,9 +548,9 @@ pub fn DocsInteractivity() -> Node {
             <section id="ui-scaffolding" class="space-y-6 scroll-mt-24">
                 <div class="sec-head">
                     <span class="n">"4.9"</span>
-                    <span class="t" data-i18n="docs.int.4_9_sec">"UI Component Scaffolding (yav add - 82 Primitives)"</span>
+                    <span class="t" data-i18n="docs.int.4_9_sec">"UI Component Scaffolding (yav add - 117+ Components)"</span>
                     <span class="sec-rule"></span>
-                    <span class="r" data-i18n="docs.int.4_9_r">"82 primitives"</span>
+                    <span class="r" data-i18n="docs.int.4_9_r">"117+ components"</span>
                 </div>
                 <h2 class="text-[30px] sm:text-[34px] text-paper pt-2 leading-tight" data-i18n="docs.int.4_9_title">"Copy-paste ownership. No opaque UI black-boxes."</h2>
                 <p class="text-mute text-[15.5px] leading-relaxed">
@@ -558,7 +558,7 @@ pub fn DocsInteractivity() -> Node {
                     <code class="inline">"yav add <component>"</code>
                     <span data-i18n="docs.int.4_9_p2">" copies production-tested, beautifully-styled component source files directly into your project's "</span>
                     <code class="inline">"src/components/"</code>
-                    <span data-i18n="docs.int.4_9_p3">" directory. Over 82 enterprise primitives (Charts, DataGrid, Kanban, FlowCanvas, DevTools, Spreadsheets, 3D Mesh, Media Player, and more) are available for instant scaffolding."</span>
+                    <span data-i18n="docs.int.4_9_p3">" directory. Over 117 UI components across 58 modules (SaaS controls, Charts, DataGrid, Kanban, FlowCanvas, DevTools, Spreadsheets, 3D Mesh, Media Player, and more) are available for composable RSX usage and instant scaffolding."</span>
                 </p>
 
                 <div class="term-window">
