@@ -864,10 +864,15 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
     let gutter_id = format!("book-gutter-{idx}");
     let lines_id = format!("book-lines-{idx}");
     let res_view_id = format!("book-res-view-{idx}");
+    let iframe_id = format!("book-iframe-{idx}");
+    let br_title_id = format!("book-br-title-{idx}");
+    let br_url_id = format!("book-br-url-{idx}");
+    let br_reload_id = format!("book-br-reload-{idx}");
     let html_view_id = format!("book-html-view-{idx}");
     let res_tab_id = format!("book-res-tab-{idx}");
     let html_tab_id = format!("book-html-tab-{idx}");
     let run_time_id = format!("book-rt-{idx}");
+    let run_btn_id = format!("book-run-btn-{idx}");
     let ex_input_id = format!("book-ex-input-{idx}");
     let ex_fb_id = format!("book-ex-fb-{idx}");
     let ex_hint_id = format!("book-ex-hint-{idx}");
@@ -962,8 +967,9 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                             "Reset"
                         </button>
                         <button
+                            id={run_btn_id}
                             type="button"
-                            onclick={format!("window.runBookLesson({idx})")}
+                            onclick={format!("window.runBookLesson({idx}, true)")}
                             class="btn btn-sm btn-oxide !h-7 !px-3 !text-[11px] font-mono cursor-pointer"
                             data-i18n="book.tryit.run"
                         >
@@ -1049,7 +1055,43 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                             <span id={run_time_id} class="text-[10.5px] font-mono text-[#9cc69b]">"SSR · 0.04ms"</span>
                         </div>
 
-                        <div id={res_view_id} class="flex-1 p-5 min-h-[260px] overflow-auto"></div>
+                        <div id={res_view_id} class="flex-1 flex flex-col min-h-[290px] bg-white">
+                            // Real Browser Chrome Header (Window Dots + Dynamic <title> Tab + Live URL Bar)
+                            <div class="bg-[#18181b] border-b border-rule px-3 py-2 space-y-2 select-none">
+                                <div class="flex items-center gap-3">
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#e0592f]/80 inline-block"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#eab308]/80 inline-block"></span>
+                                        <span class="w-2.5 h-2.5 rounded-full bg-[#9cc69b]/80 inline-block"></span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 px-2.5 py-0.5 bg-[#0b0b0d] border border-rule rounded-t text-[10.5px] font-mono text-paper max-w-[200px] truncate">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#e0592f] inline-block shrink-0"></span>
+                                        <span id={br_title_id} class="truncate">"Yav App"</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button
+                                        id={br_reload_id}
+                                        type="button"
+                                        onclick={format!("window.runBookLesson({idx}, true)")}
+                                        title="Reload preview"
+                                        class="text-dim hover:text-paper transition-transform duration-300 cursor-pointer text-xs font-mono px-1"
+                                    >
+                                        "↻"
+                                    </button>
+                                    <div class="flex-1 bg-[#0b0b0d] border border-rule rounded px-2.5 py-1 text-[11px] font-mono text-mute flex items-center gap-2 min-w-0">
+                                        <span class="dot dot-ok shrink-0"></span>
+                                        <span id={br_url_id} class="truncate">"http://127.0.0.1:3000/"</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <iframe
+                                id={iframe_id}
+                                title="Browser preview"
+                                sandbox="allow-scripts allow-forms"
+                                class="w-full flex-1 bg-white min-h-[240px] border-0"
+                            ></iframe>
+                        </div>
 
                         <pre id={html_view_id} class="hidden flex-1 p-4 min-h-[260px] overflow-auto font-mono text-[12px] leading-relaxed text-[#9cc69b] bg-[#070709] whitespace-pre-wrap break-all m-0"></pre>
                     </div>
