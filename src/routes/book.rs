@@ -35,8 +35,8 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
                 </div>
             </div>
 
-            // Main Interactive Book Workspace
-            <div class="wrap py-8 sm:py-10">
+            // Main Interactive Book Workspace (wide 1440px frame so 50/50 Code + Preview has generous width)
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-10">
                 // Mobile & Tablet Quick Lesson Selector Strip
                 <div class="lg:hidden pb-6">
                     <div class="label pb-2 text-[10.5px] text-dim font-mono flex items-center justify-between">
@@ -59,9 +59,9 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 xl:gap-10 items-start">
                     <BookSidebar />
-                    <div id="book-main-col" class="lg:col-span-9 min-w-0 space-y-8">
+                    <div id="book-main-col" class="min-w-0 space-y-8">
                         // Welcoming Orientation Card (clean, plain-language guide)
                         <div class="plate bg-ink-2 p-5 sm:p-6 space-y-4">
                             <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>

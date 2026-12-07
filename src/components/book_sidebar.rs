@@ -6,7 +6,7 @@ use yav::icons::{render_icon, IconSize};
 #[component]
 pub fn BookSidebar() -> Node {
     rsx! {
-        <aside class="hidden lg:block lg:col-span-3 sticky top-20 h-[calc(100vh-5.5rem)] select-none">
+        <aside class="hidden lg:block sticky top-20 h-[calc(100vh-5.5rem)] select-none">
             <nav class="toc sidebar-scroll h-full overflow-y-auto overscroll-contain pr-3 space-y-5 text-xs" aria-label="Tutorial book navigation" data-i18n-aria-label="book.side.aria">
 
                 // Search lessons input

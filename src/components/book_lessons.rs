@@ -877,9 +877,9 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
     let ex_fb_id = format!("book-ex-fb-{idx}");
     let ex_hint_id = format!("book-ex-hint-{idx}");
     let code_bg = if lesson.mode == "cli" {
-        "flex flex-1 bg-[#070709] min-h-[260px]"
+        "flex flex-1 bg-[#070709] min-h-[380px]"
     } else {
-        "flex flex-1 bg-[#0b0b0d] min-h-[260px]"
+        "flex flex-1 bg-[#0b0b0d] min-h-[380px]"
     };
 
     rsx! {
@@ -1001,27 +1001,27 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                     </button>
                 </div>
 
-                // 12-Col Split Workspace (Left: Syntax-Highlighted / Editable `.ide-window` body, Right: Preview & HTML Output)
-                <div class="grid lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-rule">
-                    // Left 7 cols: Identical line-numbered syntax view (default) + Editable textarea tab
-                    <div class="lg:col-span-7 flex flex-col min-w-0">
+                // Exact 50 / 50 Split Workspace (Left 50%: Syntax / Editable Code, Right 50%: Browser Preview & HTML Output)
+                <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule">
+                    // Left 50%: Identical line-numbered syntax view (default) + Editable textarea tab
+                    <div class="flex flex-col min-w-0">
                         <div id={syn_pane_id} class={code_bg}>
-                            <div id={gutter_id} class="select-none text-right pr-3.5 text-faint border-r border-rule font-mono text-[13px] leading-[1.75] py-4 pl-3.5 whitespace-pre">
+                            <div id={gutter_id} class="select-none text-right pr-3 text-faint border-r border-rule font-mono text-[13px] leading-[1.75] py-4 pl-3 whitespace-pre">
                                 {Node::raw(gutter_str)}
                             </div>
-                            <pre class="code flex-1 pl-4 pr-4 py-4 overflow-x-auto text-[13px] leading-[1.75] m-0">
+                            <pre class="code flex-1 pl-3.5 pr-4 py-4 overflow-x-auto text-[13px] leading-[1.75] m-0">
                                 <code id={lines_id}>{Node::raw(highlighted_str)}</code>
                             </pre>
                         </div>
 
-                        <div id={edit_pane_id} class="hidden flex-1 flex-col bg-[#080809] min-h-[260px]">
+                        <div id={edit_pane_id} class="hidden flex-1 flex-col bg-[#080809] min-h-[380px]">
                             <textarea
                                 id={editor_id}
                                 data-default={lesson.starter_code}
                                 spellcheck="false"
-                                rows="11"
+                                rows="14"
                                 onkeydown={format!("window.handleBookEditorKey(event, {idx})")}
-                                class="w-full flex-1 bg-[#080809] text-paper font-mono text-[13px] leading-[1.75] p-4 outline-none resize-y min-h-[224px] selection:bg-oxide/30"
+                                class="w-full flex-1 bg-[#080809] text-paper font-mono text-[13px] leading-[1.75] p-4 outline-none resize-y min-h-[344px] selection:bg-oxide/30"
                             >{lesson.starter_code}</textarea>
                             <div class="px-4 py-1.5 border-t border-rule text-[10.5px] font-mono text-dim bg-ink" data-i18n="book.tryit.edit_hint">
                                 "Edit any variable or text above, then press Run » (or Ctrl+Enter)"
@@ -1029,8 +1029,8 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                         </div>
                     </div>
 
-                    // Right 5 cols: Output Panel (identical aesthetic to HomeStudio Output column)
-                    <div class="lg:col-span-5 bg-sunk flex flex-col min-w-0">
+                    // Right 50%: Real Browser Viewport & HTML Output
+                    <div class="bg-sunk flex flex-col min-w-0">
                         <div class="px-3.5 h-[38px] border-b border-rule flex items-center justify-between bg-[#101012] font-mono text-[11px]">
                             <div class="flex items-center gap-3 h-full">
                                 <button
@@ -1055,7 +1055,7 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                             <span id={run_time_id} class="text-[10.5px] font-mono text-[#9cc69b]">"SSR · 0.04ms"</span>
                         </div>
 
-                        <div id={res_view_id} class="flex-1 flex flex-col min-h-[290px] bg-white">
+                        <div id={res_view_id} class="flex-1 flex flex-col min-h-[380px] bg-white">
                             // Real Browser Chrome Header (Window Dots + Dynamic <title> Tab + Live URL Bar)
                             <div class="bg-[#18181b] border-b border-rule px-3 py-2 space-y-2 select-none">
                                 <div class="flex items-center gap-3">
@@ -1064,7 +1064,7 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                                         <span class="w-2.5 h-2.5 rounded-full bg-[#eab308]/80 inline-block"></span>
                                         <span class="w-2.5 h-2.5 rounded-full bg-[#9cc69b]/80 inline-block"></span>
                                     </div>
-                                    <div class="flex items-center gap-1.5 px-2.5 py-0.5 bg-[#0b0b0d] border border-rule rounded-t text-[10.5px] font-mono text-paper max-w-[200px] truncate">
+                                    <div class="flex items-center gap-1.5 px-2.5 py-0.5 bg-[#0b0b0d] border border-rule rounded-t text-[10.5px] font-mono text-paper max-w-[220px] truncate">
                                         <span class="w-1.5 h-1.5 rounded-full bg-[#e0592f] inline-block shrink-0"></span>
                                         <span id={br_title_id} class="truncate">"Yav App"</span>
                                     </div>
@@ -1089,11 +1089,11 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                                 id={iframe_id}
                                 title="Browser preview"
                                 sandbox="allow-scripts allow-forms"
-                                class="w-full flex-1 bg-white min-h-[240px] border-0"
+                                class="w-full flex-1 bg-white min-h-[310px] border-0"
                             ></iframe>
                         </div>
 
-                        <pre id={html_view_id} class="hidden flex-1 p-4 min-h-[260px] overflow-auto font-mono text-[12px] leading-relaxed text-[#9cc69b] bg-[#070709] whitespace-pre-wrap break-all m-0"></pre>
+                        <pre id={html_view_id} class="hidden flex-1 p-4 min-h-[380px] overflow-auto font-mono text-[12px] leading-relaxed text-[#9cc69b] bg-[#070709] whitespace-pre-wrap break-all m-0"></pre>
                     </div>
                 </div>
 
