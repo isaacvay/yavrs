@@ -50,38 +50,38 @@ pub struct LessonSpec {
 const L1_DEF: &str = "# 1. Install the Yav CLI once\ncargo install yav-cli\n\n# 2. Create a new project folder\nyav new my-app\n\n# 3. Start your local server\ncd my-app && yav dev";
 const L1_SAAS: &str = "# Install the Yav CLI once\ncargo install yav-cli\n\n# Create a SaaS app with ready-made login & UI\nyav new my-saas --template saas\n\n# Start your local server\ncd my-saas && yav dev --port 3000";
 
-const L2_DEF: &str = "use yav::prelude::*;\n\n// Handles requests to \"/\"\npub async fn index() -> HtmlPage {\n    HtmlPage::new(\"Home\", rsx! {\n        <div class=\"card\">\n            <h1>\"Hello, Yav!\"</h1>\n            <p>\"My first web page built in Rust.\"</p>\n            <Button variant=\"oxide\">\"Get Started\"</Button>\n        </div>\n    })\n}";
-const L2_ALT: &str = "use yav::prelude::*;\n\npub async fn index() -> HtmlPage {\n    HtmlPage::new(\"Welcome\", rsx! {\n        <div class=\"card\">\n            <Badge variant=\"ok\" label=\"ONLINE\" />\n            <h1>\"Welcome to my Rust site\"</h1>\n            <p>\"Served fast with zero JavaScript overhead.\"</p>\n        </div>\n    })\n}";
+const L2_DEF: &str = "use yav::prelude::*;\n\npub async fn index() -> HtmlPage {\n  HtmlPage::new(\"Home\", rsx! {\n    <div class=\"card\">\n      <h1>\"Hello, Yav!\"</h1>\n      <p>\"My first web page in Rust.\"</p>\n      <Button variant=\"oxide\">\"Get Started\"</Button>\n    </div>\n  })\n}";
+const L2_ALT: &str = "use yav::prelude::*;\n\npub async fn index() -> HtmlPage {\n  HtmlPage::new(\"Welcome\", rsx! {\n    <div class=\"card\">\n      <Badge variant=\"ok\" label=\"ONLINE\" />\n      <h1>\"Welcome to my Rust site\"</h1>\n      <p>\"Fast HTML, zero JS overhead.\"</p>\n    </div>\n  })\n}";
 
-const L3_DEF: &str = "let user_name = \"Alice\";\nlet role = \"Member\";\nlet docs_url = \"/docs\";\n\nrsx! {\n    <div class=\"card\">\n        <h3>{user_name}</h3>\n        <Badge variant=\"ok\" label={role} />\n        <p>Welcome back! Click below to read the guide.</p>\n        <a href={docs_url}>\"Open Documentation\"</a>\n    </div>\n}";
-const L3_XSS: &str = "let user_name = \"<script>alert(1)</script>\";\nlet role = \"Visitor\";\nlet docs_url = \"/docs\";\n\nrsx! {\n    <div class=\"card\">\n        <h3>{user_name}</h3>\n        <Badge variant=\"oxide\" label={role} />\n        <p>Notice the script tag is safely escaped as plain text!</p>\n        <a href={docs_url}>\"Open Documentation\"</a>\n    </div>\n}";
+const L3_DEF: &str = "let user_name = \"Alice\";\nlet role = \"Member\";\nlet docs_url = \"/docs\";\n\nrsx! {\n  <div class=\"card\">\n    <h3>{user_name}</h3>\n    <Badge variant=\"ok\" label={role} />\n    <p>Welcome! Read the guide below.</p>\n    <a href={docs_url}>\"Open Docs\"</a>\n  </div>\n}";
+const L3_XSS: &str = "let user_name = \"<script>alert(1)</script>\";\nlet role = \"Visitor\";\nlet docs_url = \"/docs\";\n\nrsx! {\n  <div class=\"card\">\n    <h3>{user_name}</h3>\n    <Badge variant=\"oxide\" label={role} />\n    <p>Script tags render as safe text!</p>\n    <a href={docs_url}>\"Open Docs\"</a>\n  </div>\n}";
 
-const L4_DEF: &str = "let name = \"Isaac\";\nlet is_admin = true;\n\nrsx! {\n    <div class=\"card\">\n        <h3>{name}</h3>\n        if is_admin {\n            <Badge variant=\"ok\" label=\"Admin\" />\n            <p>\"You can edit settings and manage users.\"</p>\n        } else {\n            <Badge variant=\"dim\" label=\"Guest\" />\n            <p>\"Read-only access. Sign in to make changes.\"</p>\n        }\n    </div>\n}";
-const L4_GUEST: &str = "let name = \"Isaac\";\nlet is_admin = false;\n\nrsx! {\n    <div class=\"card\">\n        <h3>{name}</h3>\n        if is_admin {\n            <Badge variant=\"ok\" label=\"Admin\" />\n            <p>\"You can edit settings and manage users.\"</p>\n        } else {\n            <Badge variant=\"dim\" label=\"Guest\" />\n            <p>\"Read-only access. Sign in to make changes.\"</p>\n        }\n    </div>\n}";
+const L4_DEF: &str = "let name = \"Isaac\";\nlet is_admin = true;\n\nrsx! {\n  <div class=\"card\">\n    <h3>{name}</h3>\n    if is_admin {\n      <Badge variant=\"ok\" label=\"Admin\" />\n      <p>\"Full access to settings.\"</p>\n    } else {\n      <Badge variant=\"dim\" label=\"Guest\" />\n      <p>\"Read-only guest access.\"</p>\n    }\n  </div>\n}";
+const L4_GUEST: &str = "let name = \"Isaac\";\nlet is_admin = false;\n\nrsx! {\n  <div class=\"card\">\n    <h3>{name}</h3>\n    if is_admin {\n      <Badge variant=\"ok\" label=\"Admin\" />\n      <p>\"Full access to settings.\"</p>\n    } else {\n      <Badge variant=\"dim\" label=\"Guest\" />\n      <p>\"Read-only guest access.\"</p>\n    }\n  </div>\n}";
 
-const L5_DEF: &str = "let steps = [\"Install yav-cli\", \"Write rsx! page\", \"Deploy binary\"];\n\nrsx! {\n    <div class=\"card\">\n        <h3>\"Launch Checklist\"</h3>\n        <ul class=\"list\">\n            for step in steps.iter() {\n                <li>{*step}</li>\n            }\n        </ul>\n    </div>\n}";
-const L5_FOUR: &str = "let steps = [\"Install yav-cli\", \"Write rsx! page\", \"Add SQLite ORM\", \"Deploy binary\"];\n\nrsx! {\n    <div class=\"card\">\n        <h3>\"Launch Checklist\"</h3>\n        <ul class=\"list\">\n            for step in steps.iter() {\n                <li>{*step}</li>\n            }\n        </ul>\n    </div>\n}";
+const L5_DEF: &str = "let steps = [\"Install yav\", \"Write RSX\", \"Deploy\"];\n\nrsx! {\n  <div class=\"card\">\n    <h3>\"Launch Checklist\"</h3>\n    <ul class=\"list\">\n      for step in steps.iter() {\n        <li>{*step}</li>\n      }\n    </ul>\n  </div>\n}";
+const L5_FOUR: &str = "let steps = [\"Install yav\", \"Write RSX\", \"Add ORM\", \"Deploy\"];\n\nrsx! {\n  <div class=\"card\">\n    <h3>\"Launch Checklist\"</h3>\n    <ul class=\"list\">\n      for step in steps.iter() {\n        <li>{*step}</li>\n      }\n    </ul>\n  </div>\n}";
 
-const L6_DEF: &str = "---\nlet title = \"Starter Plan\";\nlet tier = \"FREE · 0 KB JS\";\n---\n\n<div class=\"scoped-box yav-s-c49a\">\n    <Badge variant=\"oxide\" label={tier} />\n    <h3>{title}</h3>\n    <slot>\"Everything you need to launch a fast site.\"</slot>\n    <Button variant=\"solid\">\"Choose Plan\"</Button>\n</div>\n\n<style scoped>\n.scoped-box.yav-s-c49a { border-left: 3px solid #e0592f; padding: 14px; }\n</style>";
-const L6_PRO: &str = "---\nlet title = \"Pro Cluster\";\nlet tier = \"PRO · v0.2.5\";\n---\n\n<div class=\"scoped-box yav-s-c49a\">\n    <Badge variant=\"ok\" label={tier} />\n    <h3>{title}</h3>\n    <slot>\"Unlimited routes, SQLite/PostgreSQL migrations & static export.\"</slot>\n    <Button variant=\"oxide\">\"Upgrade Plan\"</Button>\n</div>\n\n<style scoped>\n.scoped-box.yav-s-c49a { border-left: 3px solid #e0592f; padding: 14px; }\n</style>";
+const L6_DEF: &str = "---\nlet title = \"Starter Plan\";\nlet tier = \"FREE · 0 KB JS\";\n---\n\n<div class=\"scoped-box yav-s-c49a\">\n  <Badge variant=\"oxide\" label={tier} />\n  <h3>{title}</h3>\n  <slot>\"Everything to launch fast.\"</slot>\n  <Button variant=\"solid\">\"Choose Plan\"</Button>\n</div>\n\n<style scoped>\n.scoped-box { border-left: 3px solid #e0592f; }\n</style>";
+const L6_PRO: &str = "---\nlet title = \"Pro Cluster\";\nlet tier = \"PRO · v0.2.5\";\n---\n\n<div class=\"scoped-box yav-s-c49a\">\n  <Badge variant=\"ok\" label={tier} />\n  <h3>{title}</h3>\n  <slot>\"Unlimited routes & export.\"</slot>\n  <Button variant=\"oxide\">\"Upgrade\"</Button>\n</div>\n\n<style scoped>\n.scoped-box { border-left: 3px solid #e0592f; }\n</style>";
 
-const L7_DEF: &str = "let user_id = 42;\nlet role = \"Maintainer\";\n\n// File: src/routes/users/_id_.rs -> /users/:id\n// Optional folder helpers: loading.rs, error.rs\n\nrsx! {\n    <div class=\"card\">\n        <Badge variant=\"ok\" label=\"ROUTE /users/42\" />\n        <h3>{format!(\"User #{user_id} ({role})\")}</h3>\n        <p>\"Loaded cleanly from src/routes/users/_id_.rs\"</p>\n    </div>\n}";
-const L7_ALT: &str = "let user_id = 7;\nlet role = \"Editor\";\n\n// Type-safe link helper: Routes::users_id(7)\n// Streaming fallback: loading.rs\n\nrsx! {\n    <div class=\"card\">\n        <Badge variant=\"oxide\" label=\"ROUTE /users/7\" />\n        <h3>{format!(\"User #{user_id} ({role})\")}</h3>\n        <p>\"Matched via O(k) radix router without config tables.\"</p>\n    </div>\n}";
+const L7_DEF: &str = "let user_id = 42;\nlet role = \"Maintainer\";\n\n// File: src/routes/users/_id_.rs\n// Helpers: loading.rs, error.rs\n\nrsx! {\n  <div class=\"card\">\n    <Badge variant=\"ok\" label=\"/users/42\" />\n    <h3>{format!(\"User #{user_id} ({role})\")}</h3>\n    <p>\"Matched via radix router.\"</p>\n  </div>\n}";
+const L7_ALT: &str = "let user_id = 7;\nlet role = \"Editor\";\n\n// Link helper: Routes::users_id(7)\n// Streaming fallback: loading.rs\n\nrsx! {\n  <div class=\"card\">\n    <Badge variant=\"oxide\" label=\"/users/7\" />\n    <h3>{format!(\"User #{user_id} ({role})\")}</h3>\n    <p>\"Zero-config file-based route.\"</p>\n  </div>\n}";
 
-const L8_DEF: &str = "#[server(\"/api/invite\")]\npub async fn send_invite(\n    session: Session,\n    csrf: CsrfToken,\n    form: ValidatedForm<InviteInput>,\n) -> ActionResponse {\n    session.rotate_id();\n    ActionResponse::redirect_with_errors(\"/invite\", &form.errors)\n}";
-const L8_ALT: &str = "#[server(\"/api/invite\")]\npub async fn send_invite(\n    session: Session,\n    csrf: CsrfToken,\n    form: ValidatedForm<InviteInput>,\n) -> ActionResponse {\n    // Test invalid submission in the Preview pane on the right!\n    session.rotate_id();\n    ActionResponse::redirect_with_errors(\"/invite\", &form.errors)\n}";
+const L8_DEF: &str = "#[server(\"/api/invite\")]\npub async fn send_invite(\n  session: Session,\n  csrf: CsrfToken,\n  form: ValidatedForm<InviteInput>,\n) -> ActionResponse {\n  session.rotate_id();\n  ActionResponse::ok(\"/invite\")\n}";
+const L8_ALT: &str = "#[server(\"/api/invite\")]\npub async fn send_invite(\n  session: Session,\n  csrf: CsrfToken,\n  form: ValidatedForm<InviteInput>,\n) -> ActionResponse {\n  // Test invalid form in Preview!\n  session.rotate_id();\n  ActionResponse::with_errors(&form.errors)\n}";
 
-const L9_DEF: &str = "#[derive(Model)]\n#[table(\"tasks\")]\npub struct Task {\n    #[primary_key]\n    pub id: i64,\n    #[unique]\n    pub slug: String,\n    pub title: String,\n    #[belongs_to(User)]\n    pub owner_id: i64,\n}";
-const L9_PRI: &str = "#[derive(Model)]\n#[table(\"tasks\")]\npub struct Task {\n    #[primary_key]\n    pub id: i64,\n    #[unique]\n    pub slug: String,\n    pub title: String,\n    pub priority: i32,\n    #[belongs_to(User)]\n    pub owner_id: i64,\n}";
+const L9_DEF: &str = "#[derive(Model)]\n#[table(\"tasks\")]\npub struct Task {\n  #[primary_key]\n  pub id: i64,\n  #[unique]\n  pub slug: String,\n  pub title: String,\n  #[belongs_to(User)]\n  pub owner_id: i64,\n}";
+const L9_PRI: &str = "#[derive(Model)]\n#[table(\"tasks\")]\npub struct Task {\n  #[primary_key]\n  pub id: i64,\n  #[unique]\n  pub slug: String,\n  pub title: String,\n  pub priority: i32,\n  #[belongs_to(User)]\n  pub owner_id: i64,\n}";
 
-const L10_DEF: &str = "rsx! {\n    <div class=\"card\">\n        <input yav:filter-target=\".api-row\" placeholder=\"Filter routes...\" />\n        <button yav:toggle=\"#secret-panel\">\"Toggle API Key\"</button>\n        <div id=\"secret-panel\" hidden>\"Key: yav_live_demo_9821\"</div>\n    </div>\n}";
-const L10_ALT: &str = "rsx! {\n    <div class=\"card\">\n        // Notice we did not write any custom JS!\n        <input yav:filter-target=\".api-row\" placeholder=\"Type 'api' or 'vitals'...\" />\n        <button yav:toggle=\"#secret-panel\">\"Reveal Secret\"</button>\n        <div id=\"secret-panel\" hidden>\"Key: yav_live_demo_9821\"</div>\n    </div>\n}";
+const L10_DEF: &str = "rsx! {\n  <div class=\"card\">\n    <input yav:filter-target=\".api-row\"\n      placeholder=\"Filter routes...\" />\n    <button yav:toggle=\"#secret-panel\">\n      \"Toggle API Key\"\n    </button>\n    <div id=\"secret-panel\" hidden>\n      \"Key: yav_live_demo_9821\"\n    </div>\n  </div>\n}";
+const L10_ALT: &str = "rsx! {\n  <div class=\"card\">\n    // Zero custom JavaScript written!\n    <input yav:filter-target=\".api-row\"\n      placeholder=\"Type 'api' or 'vitals'...\" />\n    <button yav:toggle=\"#secret-panel\">\n      \"Reveal Secret\"\n    </button>\n    <div id=\"secret-panel\" hidden>\n      \"Key: yav_live_demo_9821\"\n    </div>\n  </div>\n}";
 
-const L11_DEF: &str = "rsx! {\n    <StatCard title=\"Requests\" value=\"124,500 / sec\" trend=\"+18.4%\" />\n    <QuotaBar label=\"Memory Used (18 MB / 64 MB)\" pct={28} />\n    <Badge variant=\"ok\" label=\"Healthy\" />\n}";
-const L11_HIGH: &str = "rsx! {\n    <StatCard title=\"Requests\" value=\"298,400 / sec\" trend=\"+42.0%\" />\n    <QuotaBar label=\"Memory Used (56 MB / 64 MB)\" pct={88} />\n    <Badge variant=\"oxide\" label=\"High Load\" />\n}";
+const L11_DEF: &str = "rsx! {\n  <StatCard title=\"Requests\"\n    value=\"124,500 / sec\" trend=\"+18.4%\" />\n  <QuotaBar label=\"Memory (18 / 64 MB)\"\n    pct={28} />\n  <Badge variant=\"ok\" label=\"Healthy\" />\n}";
+const L11_HIGH: &str = "rsx! {\n  <StatCard title=\"Requests\"\n    value=\"298,400 / sec\" trend=\"+42.0%\" />\n  <QuotaBar label=\"Memory (56 / 64 MB)\"\n    pct={88} />\n  <Badge variant=\"oxide\" label=\"High Load\" />\n}";
 
-const L12_DEF: &str = "let active_theme = \"editorial-blueprint\";\n\n// Export static HTML ready for hosting:\n// $ yav export --output dist --base-url https://yav.rs\n\nrsx! {\n    <ThemeSelector default_theme={active_theme} />\n    <Badge variant=\"ok\" label=\"Zero-FOUC Active\" />\n}";
-const L12_LIGHT: &str = "let active_theme = \"nordic-paper\";\n\n// Export static HTML ready for hosting:\n// $ yav export --output dist --base-url https://yav.rs\n\nrsx! {\n    <ThemeSelector default_theme={active_theme} />\n    <Badge variant=\"oxide\" label=\"Light Theme\" />\n}";
+const L12_DEF: &str = "let active_theme = \"editorial-blueprint\";\n\n// Export static HTML:\n// $ yav export --output dist\n\nrsx! {\n  <ThemeSelector\n    default_theme={active_theme} />\n  <Badge variant=\"ok\" label=\"Zero-FOUC\" />\n}";
+const L12_LIGHT: &str = "let active_theme = \"nordic-paper\";\n\n// Export static HTML:\n// $ yav export --output dist\n\nrsx! {\n  <ThemeSelector\n    default_theme={active_theme} />\n  <Badge variant=\"oxide\" label=\"Light Theme\" />\n}";
 
 pub const LESSONS: &[LessonSpec] = &[
     LessonSpec {
@@ -877,9 +877,9 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
     let ex_fb_id = format!("book-ex-fb-{idx}");
     let ex_hint_id = format!("book-ex-hint-{idx}");
     let code_bg = if lesson.mode == "cli" {
-        "flex flex-1 bg-[#070709] min-h-[380px]"
+        "flex flex-1 bg-[#070709] book-ide-body"
     } else {
-        "flex flex-1 bg-[#0b0b0d] min-h-[380px]"
+        "flex flex-1 bg-[#0b0b0d] book-ide-body"
     };
 
     rsx! {
@@ -983,7 +983,7 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                 </div>
 
                 // Exact 50 / 50 Split Workspace: `TRY:` (left) sits on the exact same line as `Preview | HTML Output` (right)
-                <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule">
+                <div class="book-split-grid divide-y lg:divide-y-0 lg:divide-x divide-rule">
                     // Left 50%: Try Presets Strip + Code Pane (Syntax or Editable)
                     <div class="flex flex-col min-w-0">
                         <div class="px-3.5 min-h-[42px] py-1.5 border-b border-rule bg-[#0e0e11] flex flex-wrap items-center gap-2 font-mono text-[11px]">
@@ -1009,22 +1009,23 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                         </div>
 
                         <div id={syn_pane_id} class={code_bg}>
-                            <div id={gutter_id} class="select-none text-right pr-3 text-faint border-r border-rule font-mono text-[13px] leading-[1.75] py-4 pl-3 whitespace-pre">
+                            <div id={gutter_id} class="select-none text-right pr-2.5 text-faint border-r border-rule font-mono text-[12px] leading-[1.7] py-3.5 pl-2.5 whitespace-pre">
                                 {Node::raw(gutter_str)}
                             </div>
-                            <pre class="code flex-1 pl-3.5 pr-4 py-4 overflow-x-auto text-[13px] leading-[1.75] m-0">
+                            <pre class="code flex-1 pl-3 pr-3.5 py-3.5 overflow-x-auto text-[12px] leading-[1.7] m-0">
                                 <code id={lines_id}>{Node::raw(highlighted_str)}</code>
                             </pre>
                         </div>
 
-                        <div id={edit_pane_id} class="hidden flex-1 flex-col bg-[#080809] min-h-[380px]">
+                        <div id={edit_pane_id} class="hidden flex-1 flex-col bg-[#080809] book-ide-body">
                             <textarea
                                 id={editor_id}
                                 data-default={lesson.starter_code}
                                 spellcheck="false"
-                                rows="14"
+                                rows="12"
+                                oninput={format!("window.markBookDirty({idx})")}
                                 onkeydown={format!("window.handleBookEditorKey(event, {idx})")}
-                                class="w-full flex-1 bg-[#080809] text-paper font-mono text-[13px] leading-[1.75] p-4 outline-none resize-y min-h-[344px] selection:bg-oxide/30"
+                                class="w-full flex-1 bg-[#080809] text-paper font-mono text-[12px] leading-[1.7] p-3.5 outline-none resize-y min-h-[250px] selection:bg-oxide/30"
                             >{lesson.starter_code}</textarea>
                             <div class="px-4 py-1.5 border-t border-rule text-[10.5px] font-mono text-dim bg-ink" data-i18n="book.tryit.edit_hint">
                                 "Edit any variable or text above, then press Run » (or Ctrl+Enter)"
@@ -1058,7 +1059,7 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                             <span id={run_time_id} class="text-[10.5px] font-mono text-[#9cc69b]">"SSR · 0.04ms"</span>
                         </div>
 
-                        <div id={res_view_id} class="flex-1 flex flex-col min-h-[380px] bg-white">
+                        <div id={res_view_id} class="flex-1 flex flex-col book-ide-body bg-white">
                             // Real Browser Chrome Header (Window Dots + Dynamic <title> Tab + Live URL Bar)
                             <div class="bg-[#18181b] border-b border-rule px-3 py-2 space-y-2 select-none">
                                 <div class="flex items-center gap-3">
@@ -1092,11 +1093,11 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                                 id={iframe_id}
                                 title="Browser preview"
                                 sandbox="allow-scripts allow-forms"
-                                class="w-full flex-1 bg-white min-h-[310px] border-0"
+                                class="w-full flex-1 bg-white book-preview-frame border-0"
                             ></iframe>
                         </div>
 
-                        <pre id={html_view_id} class="hidden flex-1 p-4 min-h-[380px] overflow-auto font-mono text-[12px] leading-relaxed text-[#9cc69b] bg-[#070709] whitespace-pre-wrap break-all m-0"></pre>
+                        <pre id={html_view_id} class="hidden flex-1 p-4 book-ide-body overflow-auto font-mono text-[12px] leading-relaxed text-[#9cc69b] bg-[#070709] whitespace-pre-wrap break-all m-0"></pre>
                     </div>
                 </div>
 

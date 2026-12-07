@@ -35,6 +35,57 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
                 </div>
             </div>
 
+            // Critical self-contained layout CSS so /book never breaks even if an older /public/styles.css is cached
+            <style>{r#"
+                .book-workspace-grid {
+                    display: block;
+                }
+                .book-aside {
+                    display: none;
+                }
+                .book-split-grid {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                .book-ide-body {
+                    min-height: 200px;
+                }
+                .book-preview-frame {
+                    min-height: 230px;
+                }
+                @media (min-width: 1024px) {
+                    .book-workspace-grid {
+                        display: grid;
+                        grid-template-columns: 230px minmax(0, 1fr);
+                        gap: 2rem;
+                        align-items: start;
+                    }
+                    .book-aside {
+                        display: block;
+                        position: sticky;
+                        top: 5rem;
+                        max-height: calc(100vh - 5.5rem);
+                        overflow-y: auto;
+                        overscroll-behavior: contain;
+                        z-index: 10;
+                    }
+                    .book-aside-nav {
+                        height: auto;
+                        overflow: visible;
+                    }
+                    .book-split-grid {
+                        display: grid;
+                        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    }
+                    .book-ide-body {
+                        min-height: 290px;
+                    }
+                    .book-preview-frame {
+                        min-height: 250px;
+                    }
+                }
+            "#}</style>
+
             // Main Interactive Book Workspace aligned to `.wrap` & `.rails`
             <div class="wrap py-8 sm:py-10">
                 // Mobile & Tablet Quick Lesson Selector Strip
@@ -59,16 +110,16 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 xl:gap-8 items-start">
+                <div class="book-workspace-grid items-start">
                     <BookSidebar />
-                    <div id="book-main-col" class="min-w-0 space-y-8">
+                    <div id="book-main-col" class="min-w-0 space-y-6">
                         // Welcoming Orientation Card (clean, plain-language guide)
-                        <div class="plate bg-ink-2 p-5 sm:p-6 space-y-4">
+                        <div class="plate bg-ink-2 p-4 sm:p-5 space-y-2.5">
                             <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
                             <div class="label label-oxide font-mono" data-i18n="book.hero.kicker">
                                 "INTERACTIVE YAV.RS BOOK · START FROM ZERO"
                             </div>
-                            <h1 class="text-[22px] sm:text-[26px] font-bold text-paper tracking-[-0.03em] leading-snug" data-i18n="book.hero.title">
+                            <h1 class="text-[20px] sm:text-[24px] font-bold text-paper tracking-[-0.03em] leading-snug" data-i18n="book.hero.title">
                                 "Learn Yav.rs without getting lost."
                             </h1>
                             <p class="text-[14px] sm:text-[15px] text-mute leading-relaxed" data-i18n="book.hero.desc">
@@ -371,6 +422,14 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
         }
     };
 
+    window.markBookDirty = function (idx) {
+        var rt = document.getElementById('book-rt-' + idx);
+        if (rt) {
+            rt.textContent = 'Edited · Press Run »';
+            rt.className = 'text-[10.5px] font-mono text-oxide';
+        }
+    };
+
     function parseEnv(code) {
         var env = {};
         code.split(/\r?\n/).forEach(function (line) {
@@ -543,7 +602,16 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
         }
         body = parts.join('');
 
-        var cleanHtml = body.split(/\r?\n/).map(function (l) { return l.trimEnd(); }).filter(function (l) { return l.trim().length > 0; }).join('\n').trim();
+        var rawLines = body.split(/\r?\n/).filter(function (l) { return l.trim().length > 0; });
+        var minIndent = Infinity;
+        for (var i = 0; i < rawLines.length; i++) {
+            var m = rawLines[i].match(/^\s*/);
+            if (m && m[0].length < minIndent) minIndent = m[0].length;
+        }
+        if (!isFinite(minIndent)) minIndent = 0;
+        var cleanHtml = rawLines.map(function (l) {
+            return l.slice(minIndent).trimEnd();
+        }).join('\n').trim();
         var fallbackTitle = 'Yav App';
         var h1M = cleanHtml.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
         if (titleM) fallbackTitle = titleM[1];
