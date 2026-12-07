@@ -11,8 +11,261 @@ pub struct AppLayoutProps {
     pub children: Vec<Node>,
 }
 
-/// Helper to construct a production-ready `HtmlPage` with full SEO, OpenGraph, Twitter Cards,
-/// canonical link, theme colors, and JSON-LD structured data.
+fn escape_attr(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for c in s.chars() {
+        match c {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            _ => out.push(c),
+        }
+    }
+    out
+}
+
+fn seo_route_meta(path: &str) -> (&'static str, &'static str, &'static str, &'static str) {
+    // Returns: (breadcrumb_name, og_type, keywords, schema_type)
+    match path {
+        "/" => (
+            "Overview",
+            "website",
+            "Yav.rs, Rust web framework, Rust SSR, Axum 0.8, RSX, zero hydration, Tailwind CSS, Rust full-stack",
+            "SoftwareApplication",
+        ),
+        "/about" => (
+            "Architecture",
+            "article",
+            "Yav.rs architecture, Rust zero-copy SSR, Axum 0.8, Radix router, Rust memory safety, web framework crates",
+            "AboutPage",
+        ),
+        "/docs" => (
+            "Documentation",
+            "article",
+            "Yav.rs docs, Rust SSR tutorial, RSX syntax, file routing, yav-cli, ORM Model, Rust web engineering manual",
+            "TechArticle",
+        ),
+        "/book" => (
+            "Interactive Book",
+            "article",
+            "Learn Yav.rs, Rust web tutorial, interactive RSX sandbox, step-by-step Rust web development course",
+            "Course",
+        ),
+        "/benchmarks" => (
+            "Benchmarks",
+            "article",
+            "Yav.rs benchmarks, Rust SSR throughput, 124500 req/s, TTFB latency comparison Next.js Axum Actix",
+            "TechArticle",
+        ),
+        "/components" => (
+            "Components",
+            "website",
+            "Yav UI components, 117 Rust UI primitives, accessible SSR components, vector icons, spring motion",
+            "CollectionPage",
+        ),
+        "/showcase" => (
+            "Showcase",
+            "website",
+            "Yav.rs production apps, Rust web case studies, high-throughput Rust web deployments",
+            "CollectionPage",
+        ),
+        "/faq" => (
+            "FAQ & Comparisons",
+            "website",
+            "Yav vs Next.js, Yav vs Leptos, Rust SSR vs WASM, Yav.rs FAQ, architecture trade-offs",
+            "FAQPage",
+        ),
+        "/releases" => (
+            "Releases",
+            "article",
+            "Yav.rs v0.2.5 changelog, release notes, Rust web framework updates",
+            "WebPage",
+        ),
+        "/privacy" => (
+            "Privacy & Security",
+            "article",
+            "Yav.rs privacy policy, zero tracking, CSRF HMAC, AES-256-GCM sessions, security specifications",
+            "WebPage",
+        ),
+        _ => (
+            "Not Found",
+            "website",
+            "Yav.rs",
+            "WebPage",
+        ),
+    }
+}
+
+fn build_json_ld_graph(path: &str, title: &str, desc: &str, canonical: &str, crumb_name: &str, schema_kind: &str) -> String {
+    let org_node = serde_json::json!({
+        "@type": "Organization",
+        "@id": "https://yav.rs/#org",
+        "name": "Yav.rs",
+        "url": "https://yav.rs/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://yav.rs/public/favicon.svg"
+        },
+        "founder": {
+            "@type": "Person",
+            "name": "Isaac Yav"
+        },
+        "sameAs": ["https://github.com/isaacvay/yav.rs"]
+    });
+
+    let website_node = serde_json::json!({
+        "@type": "WebSite",
+        "@id": "https://yav.rs/#website",
+        "url": "https://yav.rs/",
+        "name": "Yav.rs",
+        "description": "High-performance full-stack Rust web framework with compiled RSX templates, 117+ UI components, and standalone Tailwind CSS.",
+        "publisher": { "@id": "https://yav.rs/#org" },
+        "inLanguage": ["en", "fr", "es", "de"],
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://yav.rs/docs?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+        }
+    });
+
+    let mut crumbs = vec![serde_json::json!({
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://yav.rs/"
+    })];
+    if path != "/" && path != "/404" {
+        crumbs.push(serde_json::json!({
+            "@type": "ListItem",
+            "position": 2,
+            "name": crumb_name,
+            "item": canonical
+        }));
+    }
+    let breadcrumb_node = serde_json::json!({
+        "@type": "BreadcrumbList",
+        "@id": format!("{canonical}#breadcrumb"),
+        "itemListElement": crumbs
+    });
+
+    let software_node = serde_json::json!({
+        "@type": "SoftwareApplication",
+        "@id": "https://yav.rs/#software",
+        "name": "Yav.rs",
+        "softwareVersion": "0.2.5",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows",
+        "programmingLanguage": "Rust",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://yav.rs/",
+        "downloadUrl": "https://crates.io/crates/yav-cli",
+        "author": { "@id": "https://yav.rs/#org" },
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "description": desc
+    });
+
+    let page_node = match schema_kind {
+        "SoftwareApplication" => software_node.clone(),
+        "FAQPage" => serde_json::json!({
+            "@type": "FAQPage",
+            "@id": format!("{canonical}#webpage"),
+            "url": canonical,
+            "name": title,
+            "description": desc,
+            "isPartOf": { "@id": "https://yav.rs/#website" },
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Why doesn't Yav compile down to WebAssembly (WASM) for the client?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Compiling UI trees to client WASM produces 2 MB to 10 MB bundles. Yav renders pure HTML directly on the server with hyper 1.0 throughput, pairing server rendering with declarative yav:* micro-actions and WAAPI spring motion."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How do I handle dynamic client interactivity without React or Vue?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yav supports declarative yav:* attributes and htmx partial HTML fragments natively inside RSX markup, delivering live toggles, filters, dialogs, and partial updates without heavy client runtimes."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is Node.js really not required for development or Tailwind CSS?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "No Node.js is required. The Yav CLI provisions and runs the standalone official Tailwind binary automatically on a background thread without any node_modules directory."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "How is Yav deployed to production?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Build a single self-contained Rust native binary with cargo build --release, scaffold a distroless container under 30 MB with yav docker, or export static HTML with yav export."
+                    }
+                }
+            ]
+        }),
+        "Course" => serde_json::json!({
+            "@type": "Course",
+            "@id": format!("{canonical}#course"),
+            "name": title,
+            "description": desc,
+            "url": canonical,
+            "provider": { "@id": "https://yav.rs/#org" },
+            "educationalLevel": "Beginner to Full-Stack",
+            "inLanguage": ["en", "fr", "es", "de"],
+            "numberOfCredits": 12
+        }),
+        "TechArticle" => serde_json::json!({
+            "@type": "TechArticle",
+            "@id": format!("{canonical}#article"),
+            "headline": title,
+            "description": desc,
+            "url": canonical,
+            "author": { "@id": "https://yav.rs/#org" },
+            "publisher": { "@id": "https://yav.rs/#org" },
+            "isPartOf": { "@id": "https://yav.rs/#website" },
+            "proficiencyLevel": "Beginner to Expert"
+        }),
+        other => serde_json::json!({
+            "@type": other,
+            "@id": format!("{canonical}#webpage"),
+            "url": canonical,
+            "name": title,
+            "description": desc,
+            "isPartOf": { "@id": "https://yav.rs/#website" },
+            "breadcrumb": { "@id": format!("{canonical}#breadcrumb") }
+        }),
+    };
+
+    let mut graph = vec![org_node, website_node, page_node];
+    if path != "/" && path != "/404" {
+        graph.push(breadcrumb_node);
+    }
+
+    let root = serde_json::json!({
+        "@context": "https://schema.org",
+        "@graph": graph
+    });
+    serde_json::to_string(&root)
+        .unwrap_or_else(|_| "{}".to_string())
+        .replace('<', "\\u003c")
+}
+
+/// Helper to construct a production-ready `HtmlPage` with Next.js-parity SEO:
+/// OpenGraph, Twitter Cards, robots directives, canonical & hreflang, PWA manifest,
+/// font preconnect hints, and route-specific Schema.org `@graph` JSON-LD.
 pub fn website_page(
     title: impl Into<String>,
     description: impl Into<String>,
@@ -22,44 +275,77 @@ pub fn website_page(
     let title_str = title.into();
     let desc_str = description.into();
     let path_str = path.as_ref();
+    let is_not_found = path_str == "/404";
     let canonical = format!("https://yav.rs{path_str}");
+
+    let (crumb_name, og_type, keywords, schema_kind) = seo_route_meta(path_str);
+    let title_esc = escape_attr(&title_str);
+    let desc_esc = escape_attr(&desc_str);
+    let canon_esc = escape_attr(&canonical);
+    let robots_content = if is_not_found {
+        "noindex, nofollow"
+    } else {
+        "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    };
 
     let mut page = yav::server::HtmlPage::new(body)
         .title(&title_str)
         .favicon("/public/favicon.svg");
 
+    let canonical_links = if is_not_found {
+        String::new()
+    } else {
+        format!(
+            r##"<link rel="canonical" href="{canon_esc}" />
+<link rel="alternate" hreflang="en" href="{canon_esc}" />
+<link rel="alternate" hreflang="x-default" href="{canon_esc}" />"##
+        )
+    };
+
+    let json_ld = if is_not_found {
+        String::new()
+    } else {
+        let payload = build_json_ld_graph(path_str, &title_str, &desc_str, &canonical, crumb_name, schema_kind);
+        format!(r##"<script type="application/ld+json">{payload}</script>"##)
+    };
+
     let head_tags = format!(
-        r##"<meta name="description" content="{desc_str}" />
-<link rel="canonical" href="{canonical}" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="{canonical}" />
-<meta property="og:title" content="{title_str}" />
-<meta property="og:description" content="{desc_str}" />
-<meta property="og:image" content="https://yav.rs/public/og-banner.png" />
+        r##"<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<meta name="description" content="{desc_esc}" />
+<meta name="keywords" content="{keywords}" />
+<meta name="author" content="Isaac Yav" />
+<meta name="creator" content="Isaac Yav" />
+<meta name="publisher" content="Yav.rs" />
+<meta name="generator" content="Yav.rs v0.2.5" />
+<meta name="robots" content="{robots_content}" />
+<meta name="googlebot" content="{robots_content}" />
+{canonical_links}
+<link rel="manifest" href="/public/manifest.json" />
+<link rel="icon" type="image/x-icon" href="/public/favicon.ico" />
+<link rel="apple-touch-icon" href="/public/favicon.svg" />
+<meta property="og:type" content="{og_type}" />
+<meta property="og:url" content="{canon_esc}" />
+<meta property="og:title" content="{title_esc}" />
+<meta property="og:description" content="{desc_esc}" />
 <meta property="og:site_name" content="Yav.rs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="fr_FR" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:image" content="https://yav.rs/public/og-banner.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="{title_esc}" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content="{canonical}" />
-<meta name="twitter:title" content="{title_str}" />
-<meta name="twitter:description" content="{desc_str}" />
+<meta name="twitter:url" content="{canon_esc}" />
+<meta name="twitter:title" content="{title_esc}" />
+<meta name="twitter:description" content="{desc_esc}" />
 <meta name="twitter:image" content="https://yav.rs/public/og-banner.png" />
+<meta name="twitter:image:alt" content="{title_esc}" />
 <meta name="theme-color" content="#0b0b0d" />
 <meta name="color-scheme" content="dark" />
-<script type="application/ld+json">
-{{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Yav",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Linux, macOS, Windows",
-  "offers": {{
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }},
-  "url": "https://yav.rs",
-  "description": "{desc_str}"
-}}
-</script>"##
+{json_ld}"##
     );
     page.head_extra.push_str(&head_tags);
     page

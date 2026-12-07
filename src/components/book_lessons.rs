@@ -1,5 +1,5 @@
 //! Beginner-friendly 12-lesson curriculum with 3-step explanations,
-//! Editorial Blueprint `.ide-window` syntax-highlighted code boxes, quick presets,
+//! Editorial Blueprint .ide-window syntax-highlighted code boxes, quick presets,
 //! editable live sandboxes, compiled HTML inspection, and quick checks.
 
 use yav::prelude::*;
@@ -98,15 +98,15 @@ pub const LESSONS: &[LessonSpec] = &[
         s1_t_key: "book.l1.s1_t",
         s1_t_en: "Install the CLI once",
         s1_d_key: "book.l1.s1_d",
-        s1_d_en: "Download the `yav` tool onto your computer using Rust's standard `cargo install yav-cli`.",
+        s1_d_en: "Download the yav tool onto your computer using Rust's standard cargo install yav-cli.",
         s2_t_key: "book.l1.s2_t",
         s2_t_en: "Create a new folder",
         s2_d_key: "book.l1.s2_d",
-        s2_d_en: "`yav new my-app` generates starter routes, Cargo.toml, and CSS ready to edit immediately.",
+        s2_d_en: "yav new my-app generates starter routes, Cargo.toml, and CSS ready to edit immediately.",
         s3_t_key: "book.l1.s3_t",
         s3_t_en: "Start the dev server",
         s3_d_key: "book.l1.s3_d",
-        s3_d_en: "`yav dev` builds your app and opens `http://127.0.0.1:3000` with live reload as you code.",
+        s3_d_en: "yav dev builds your app and opens http://127.0.0.1:3000 with live reload as you code.",
         p1_key: "book.l1.p1",
         p1_en: "Minimal starter",
         p1_code: L1_DEF,
@@ -114,16 +114,16 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "SaaS template",
         p2_code: L1_SAAS,
         tip_d_key: "book.l1.tip_d",
-        tip_d_en: "Keep `yav dev` running in your terminal while coding — every time you save a file, the browser updates automatically.",
+        tip_d_en: "Keep yav dev running in your terminal while coding — every time you save a file, the browser updates automatically.",
         starter_code: L1_DEF,
         ex_q_key: "book.l1.ex_q",
-        ex_q_en: "Complete the command to create a new project folder named `my-app`:",
+        ex_q_en: "Complete the command to create a new project folder named my-app:",
         ex_before: "yav ",
         ex_placeholder: "command",
         ex_after: " my-app",
         ex_answers: "new",
         ex_hint_key: "book.l1.ex_hint",
-        ex_hint_en: "Hint: the command word is `new`.",
+        ex_hint_en: "Hint: the command word is new.",
     },
     LessonSpec {
         idx: 2,
@@ -135,19 +135,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l2.title",
         title_en: "Write Your First Page with rsx!",
         lede_key: "book.l2.lede",
-        lede_en: "A web page in Yav is just an async Rust function returning `HtmlPage`. Inside `rsx! { ... }`, you write normal HTML tags right inside your Rust code.",
+        lede_en: "A web page in Yav is just an async Rust function returning HtmlPage. Inside rsx! { ... }, you write normal HTML tags right inside your Rust code.",
         s1_t_key: "book.l2.s1_t",
         s1_t_en: "Define an async page",
         s1_d_key: "book.l2.s1_d",
-        s1_d_en: "Every route handler returns `HtmlPage`, giving the browser a `<title>` and HTML body.",
+        s1_d_en: "Every route handler returns HtmlPage, giving the browser a <title> and HTML body.",
         s2_t_key: "book.l2.s2_t",
         s2_t_en: "Write HTML in rsx!",
         s2_d_key: "book.l2.s2_d",
-        s2_d_en: "Inside `rsx! { ... }`, write headings `<h1>`, paragraphs `<p>`, or UI buttons like `<Button>`.",
+        s2_d_en: "Inside rsx! { ... }, write headings <h1>, paragraphs <p>, or UI buttons like <Button>.",
         s3_t_key: "book.l2.s3_t",
         s3_t_en: "Zero JS by default",
         s3_d_key: "book.l2.s3_d",
-        s3_d_en: "Rust turns `rsx!` into fast server HTML directly — the browser gets a finished page right away.",
+        s3_d_en: "Rust turns rsx! into fast server HTML directly — the browser gets a finished page right away.",
         p1_key: "book.l2.p1",
         p1_en: "Hello World",
         p1_code: L2_DEF,
@@ -155,7 +155,7 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Custom card",
         p2_code: L2_ALT,
         tip_d_key: "book.l2.tip_d",
-        tip_d_en: "Try switching to \"Edit code\", changing `\"Hello, Yav!\"` to your own name, and pressing Run ».",
+        tip_d_en: "Try switching to \"Edit code\", changing \"Hello, Yav!\" to your own name, and pressing Run ».",
         starter_code: L2_DEF,
         ex_q_key: "book.l2.ex_q",
         ex_q_en: "Which macro lets you write HTML tags directly inside Rust code?",
@@ -164,7 +164,7 @@ pub const LESSONS: &[LessonSpec] = &[
         ex_after: " { <h1>\"Hi\"</h1> };",
         ex_answers: "rsx!",
         ex_hint_key: "book.l2.ex_hint",
-        ex_hint_en: "Hint: three letters plus `!` (`rsx!`).",
+        ex_hint_en: "Hint: three letters plus ! (rsx!).",
     },
     LessonSpec {
         idx: 3,
@@ -176,19 +176,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l3.title",
         title_en: "Show Rust Variables & Keep Text Safe",
         lede_key: "book.l3.lede",
-        lede_en: "Put any Rust variable inside curly braces `{name}` to show it on the page. Yav automatically makes text safe so nobody can inject malicious scripts.",
+        lede_en: "Put any Rust variable inside curly braces {name} to show it on the page. Yav automatically makes text safe so nobody can inject malicious scripts.",
         s1_t_key: "book.l3.s1_t",
         s1_t_en: "Wrap variables in {...}",
         s1_d_key: "book.l3.s1_d",
-        s1_d_en: "Write `<h3>{user_name}</h3>` or `href={docs_url}` to plug Rust values right into markup.",
+        s1_d_en: "Write <h3>{user_name}</h3> or href={docs_url} to plug Rust values right into markup.",
         s2_t_key: "book.l3.s2_t",
         s2_t_en: "Use normal attributes",
         s2_d_key: "book.l3.s2_d",
-        s2_d_en: "Both quoted strings `\"/docs\"` and curly expressions `{docs_url}` work inside tags.",
+        s2_d_en: "Both quoted strings \"/docs\" and curly expressions {docs_url} work inside tags.",
         s3_t_key: "book.l3.s3_t",
         s3_t_en: "Built-in XSS guard",
         s3_d_key: "book.l3.s3_d",
-        s3_d_en: "If `user_name` holds `<script>`, Yav displays it harmlessly as text instead of running it.",
+        s3_d_en: "If user_name holds <script>, Yav displays it harmlessly as text instead of running it.",
         p1_key: "book.l3.p1",
         p1_en: "Normal profile",
         p1_code: L3_DEF,
@@ -196,16 +196,16 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Test XSS (<script>)",
         p2_code: L3_XSS,
         tip_d_key: "book.l3.tip_d",
-        tip_d_en: "Click \"Test XSS (<script>)\" above, then switch the right panel to \"HTML Output\" — you will see `<` safely converted to `&lt;`.",
+        tip_d_en: "Click \"Test XSS (<script>)\" above, then switch the right panel to \"HTML Output\" — you will see < safely converted to &lt;.",
         starter_code: L3_DEF,
         ex_q_key: "book.l3.ex_q",
-        ex_q_en: "Fill in the braces to display the Rust variable `name` inside the `<h1>` tag:",
+        ex_q_en: "Fill in the braces to display the Rust variable name inside the <h1> tag:",
         ex_before: "<h1>",
         ex_placeholder: "{variable}",
         ex_after: "</h1>",
         ex_answers: "{name}",
         ex_hint_key: "book.l3.ex_hint",
-        ex_hint_en: "Hint: wrap `name` in `{` and `}` (`{name}`).",
+        ex_hint_en: "Hint: wrap name in { and } ({name}).",
     },
     LessonSpec {
         idx: 4,
@@ -217,15 +217,15 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l4.title",
         title_en: "Show or Hide Content with if / else",
         lede_key: "book.l4.lede",
-        lede_en: "Show different content depending on a user's state using plain Rust `if` and `else` right inside `rsx!` — no awkward template attributes like `v-if` or ternaries.",
+        lede_en: "Show different content depending on a user's state using plain Rust if and else right inside rsx! — no awkward template attributes like v-if or ternaries.",
         s1_t_key: "book.l4.s1_t",
         s1_t_en: "Write normal Rust if",
         s1_d_key: "book.l4.s1_d",
-        s1_d_en: "Place `if is_admin { ... }` cleanly between HTML elements inside `rsx!`.",
+        s1_d_en: "Place if is_admin { ... } cleanly between HTML elements inside rsx!.",
         s2_t_key: "book.l4.s2_t",
         s2_t_en: "Add an else block",
         s2_d_key: "book.l4.s2_d",
-        s2_d_en: "Show a friendly fallback message or badge whenever the condition is `false`.",
+        s2_d_en: "Show a friendly fallback message or badge whenever the condition is false.",
         s3_t_key: "book.l4.s3_t",
         s3_t_en: "Clean HTML output",
         s3_d_key: "book.l4.s3_d",
@@ -237,16 +237,16 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Guest (false)",
         p2_code: L4_GUEST,
         tip_d_key: "book.l4.tip_d",
-        tip_d_en: "Click \"Guest (false)\" above to flip `is_admin` from `true` to `false` and watch both the Preview and HTML Output update immediately.",
+        tip_d_en: "Click \"Guest (false)\" above to flip is_admin from true to false and watch both the Preview and HTML Output update immediately.",
         starter_code: L4_DEF,
         ex_q_key: "book.l4.ex_q",
-        ex_q_en: "Which keyword provides the fallback HTML block when an `if` check is false?",
+        ex_q_en: "Which keyword provides the fallback HTML block when an if check is false?",
         ex_before: "if is_admin { <p>\"Yes\"</p> } ",
         ex_placeholder: "keyword",
         ex_after: " { <p>\"No\"</p> }",
         ex_answers: "else",
         ex_hint_key: "book.l4.ex_hint",
-        ex_hint_en: "Hint: the 4-letter Rust keyword `else`.",
+        ex_hint_en: "Hint: the 4-letter Rust keyword else.",
     },
     LessonSpec {
         idx: 5,
@@ -258,19 +258,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l5.title",
         title_en: "Repeat HTML Items with for Loops",
         lede_key: "book.l5.lede",
-        lede_en: "To turn an array or list of items into HTML elements, use a standard Rust `for` loop inside `rsx!`. No `.map()` chains or `key` warnings needed.",
+        lede_en: "To turn an array or list of items into HTML elements, use a standard Rust for loop inside rsx!. No .map() chains or key warnings needed.",
         s1_t_key: "book.l5.s1_t",
         s1_t_en: "Iterate a slice or Vec",
         s1_d_key: "book.l5.s1_d",
-        s1_d_en: "Write `for step in steps.iter() { ... }` right inside your `<ul>` or `<div>`.",
+        s1_d_en: "Write for step in steps.iter() { ... } right inside your <ul> or <div>.",
         s2_t_key: "book.l5.s2_t",
         s2_t_en: "Render each row",
         s2_d_key: "book.l5.s2_d",
-        s2_d_en: "Inside the loop body, write `<li>{*step}</li>` to generate one list item per entry.",
+        s2_d_en: "Inside the loop body, write <li>{*step}</li> to generate one list item per entry.",
         s3_t_key: "book.l5.s3_t",
         s3_t_en: "Group with fragments",
         s3_d_key: "book.l5.s3_d",
-        s3_d_en: "Need to return two tags next to each other? Wrap them in `<> ... </>` with zero wrapper DOM node.",
+        s3_d_en: "Need to return two tags next to each other? Wrap them in <> ... </> with zero wrapper DOM node.",
         p1_key: "book.l5.p1",
         p1_en: "3 checklist steps",
         p1_code: L5_DEF,
@@ -278,7 +278,7 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Add 4th step",
         p2_code: L5_FOUR,
         tip_d_key: "book.l5.tip_d",
-        tip_d_en: "Try clicking \"Add 4th step\" or adding your own strings inside `let steps = [...]` to see the list grow automatically.",
+        tip_d_en: "Try clicking \"Add 4th step\" or adding your own strings inside let steps = [...] to see the list grow automatically.",
         starter_code: L5_DEF,
         ex_q_key: "book.l5.ex_q",
         ex_q_en: "What two-character opening tag groups sibling elements in RSX without adding an extra HTML wrapper?",
@@ -287,7 +287,7 @@ pub const LESSONS: &[LessonSpec] = &[
         ex_after: " <h1>\"A\"</h1><p>\"B\"</p> </> }",
         ex_answers: "<>",
         ex_hint_key: "book.l5.ex_hint",
-        ex_hint_en: "Hint: `<>` (matched by `</>`).",
+        ex_hint_en: "Hint: <> (matched by </>).",
     },
     LessonSpec {
         idx: 6,
@@ -299,19 +299,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l6.title",
         title_en: "Create Reusable Components & .yav Files",
         lede_key: "book.l6.lede",
-        lede_en: "Stop repeating the same card or alert markup. Turn it into a reusable component — either as a Rust `#[component]` function or a clean `.yav` file with scoped CSS.",
+        lede_en: "Stop repeating the same card or alert markup. Turn it into a reusable component — either as a Rust #[component] function or a clean .yav file with scoped CSS.",
         s1_t_key: "book.l6.s1_t",
         s1_t_en: "Declare props at top",
         s1_d_key: "book.l6.s1_d",
-        s1_d_en: "Set variables or inputs in the top `---` header so each card can show a different title or tier.",
+        s1_d_en: "Set variables or inputs in the top --- header so each card can show a different title or tier.",
         s2_t_key: "book.l6.s2_t",
         s2_t_en: "Insert child content",
         s2_d_key: "book.l6.s2_d",
-        s2_d_en: "Wherever you write `<slot />`, Yav injects whatever text or tags the caller passes inside the component.",
+        s2_d_en: "Wherever you write <slot />, Yav injects whatever text or tags the caller passes inside the component.",
         s3_t_key: "book.l6.s3_t",
         s3_t_en: "Keep CSS isolated",
         s3_d_key: "book.l6.s3_d",
-        s3_d_en: "Rules in `<style scoped>` only style this component, so classes never clash across your app.",
+        s3_d_en: "Rules in <style scoped> only style this component, so classes never clash across your app.",
         p1_key: "book.l6.p1",
         p1_en: "Starter Card",
         p1_code: L6_DEF,
@@ -319,16 +319,16 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Pro Card",
         p2_code: L6_PRO,
         tip_d_key: "book.l6.tip_d",
-        tip_d_en: "Yav deduplicates `<style scoped>` automatically — even if you render 50 `<PlanCard />` boxes on a page, its CSS is emitted once.",
+        tip_d_en: "Yav deduplicates <style scoped> automatically — even if you render 50 <PlanCard /> boxes on a page, its CSS is emitted once.",
         starter_code: L6_DEF,
         ex_q_key: "book.l6.ex_q",
-        ex_q_en: "Which tag inside a `.yav` template gets replaced by the component's nested child content?",
+        ex_q_en: "Which tag inside a .yav template gets replaced by the component's nested child content?",
         ex_before: "<div class=\"card\">",
         ex_placeholder: "<tag />",
         ex_after: "</div>",
         ex_answers: "<slot />|<slot/>|<slot></slot>",
         ex_hint_key: "book.l6.ex_hint",
-        ex_hint_en: "Hint: `<slot />`.",
+        ex_hint_en: "Hint: <slot />.",
     },
     LessonSpec {
         idx: 7,
@@ -340,19 +340,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l7.title",
         title_en: "Turn Files Under src/routes/ Into URLs",
         lede_key: "book.l7.lede",
-        lede_en: "There is no giant routing table to maintain. Put a file in `src/routes/` and Yav maps its path directly to a URL — including dynamic IDs like `/users/42`.",
+        lede_en: "There is no giant routing table to maintain. Put a file in src/routes/ and Yav maps its path directly to a URL — including dynamic IDs like /users/42.",
         s1_t_key: "book.l7.s1_t",
         s1_t_en: "Folder structure = URLs",
         s1_d_key: "book.l7.s1_d",
-        s1_d_en: "`src/routes/index.rs` serves `/`, `about.rs` serves `/about`, and `users/index.rs` serves `/users`.",
+        s1_d_en: "src/routes/index.rs serves /, about.rs serves /about, and users/index.rs serves /users.",
         s2_t_key: "book.l7.s2_t",
         s2_t_en: "Dynamic params (_id_.rs)",
         s2_d_key: "book.l7.s2_d",
-        s2_d_en: "Wrap a filename in underscores (`_id_.rs`) to capture `/users/42` cleanly in Rust.",
+        s2_d_en: "Wrap a filename in underscores (_id_.rs) to capture /users/42 cleanly in Rust.",
         s3_t_key: "book.l7.s3_t",
         s3_t_en: "Loading & error screens",
         s3_d_key: "book.l7.s3_d",
-        s3_d_en: "Drop `loading.rs` or `error.rs` in any folder to wrap routes with instant loading or 5xx fallbacks.",
+        s3_d_en: "Drop loading.rs or error.rs in any folder to wrap routes with instant loading or 5xx fallbacks.",
         p1_key: "book.l7.p1",
         p1_en: "User #42",
         p1_code: L7_DEF,
@@ -360,7 +360,7 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "User #7 (Editor)",
         p2_code: L7_ALT,
         tip_d_key: "book.l7.tip_d",
-        tip_d_en: "Use generated `Routes::users_id(42)` helpers to build links in Rust — if you rename a route later, the compiler catches broken links immediately.",
+        tip_d_en: "Use generated Routes::users_id(42) helpers to build links in Rust — if you rename a route later, the compiler catches broken links immediately.",
         starter_code: L7_DEF,
         ex_q_key: "book.l7.ex_q",
         ex_q_en: "Which special filename in a route folder shows a streaming loading screen while content loads?",
@@ -369,7 +369,7 @@ pub const LESSONS: &[LessonSpec] = &[
         ex_after: " -> loading screen",
         ex_answers: "loading.rs|_loading.rs",
         ex_hint_key: "book.l7.ex_hint",
-        ex_hint_en: "Hint: `loading.rs`.",
+        ex_hint_en: "Hint: loading.rs.",
     },
     LessonSpec {
         idx: 8,
@@ -385,15 +385,15 @@ pub const LESSONS: &[LessonSpec] = &[
         s1_t_key: "book.l8.s1_t",
         s1_t_en: "Built-in CSRF shield",
         s1_d_key: "book.l8.s1_d",
-        s1_d_en: "Include `CsrfToken` in your handler — requests without a matching token are rejected safely.",
+        s1_d_en: "Include CsrfToken in your handler — requests without a matching token are rejected safely.",
         s2_t_key: "book.l8.s2_t",
         s2_t_en: "Preserve fields on error",
         s2_d_key: "book.l8.s2_d",
-        s2_d_en: "`redirect_with_errors` keeps what the user typed so they don't have to re-fill a whole form.",
+        s2_d_en: "redirect_with_errors keeps what the user typed so they don't have to re-fill a whole form.",
         s3_t_key: "book.l8.s3_t",
         s3_t_en: "Refresh session on login",
         s3_d_key: "book.l8.s3_d",
-        s3_d_en: "Call `session.rotate_id()` when a user signs in so old session IDs can never be hijacked.",
+        s3_d_en: "Call session.rotate_id() when a user signs in so old session IDs can never be hijacked.",
         p1_key: "book.l8.p1",
         p1_en: "Try valid email ->",
         p1_code: L8_DEF,
@@ -401,16 +401,16 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Show error demo ->",
         p2_code: L8_ALT,
         tip_d_key: "book.l8.tip_d",
-        tip_d_en: "Try submitting the form right inside the Preview panel — leave out `@` to trigger `aria-invalid`, then enter a valid address.",
+        tip_d_en: "Try submitting the form right inside the Preview panel — leave out @ to trigger aria-invalid, then enter a valid address.",
         starter_code: L8_DEF,
         ex_q_key: "book.l8.ex_q",
-        ex_q_en: "Which `Session` method refreshes the session ID when a user logs in?",
+        ex_q_en: "Which Session method refreshes the session ID when a user logs in?",
         ex_before: "session.",
         ex_placeholder: "method()",
         ex_after: ";",
         ex_answers: "rotate_id()|rotate_id",
         ex_hint_key: "book.l8.ex_hint",
-        ex_hint_en: "Hint: `rotate_id()`.",
+        ex_hint_en: "Hint: rotate_id().",
     },
     LessonSpec {
         idx: 9,
@@ -422,19 +422,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l9.title",
         title_en: "Describe Database Tables as Rust Structs",
         lede_key: "book.l9.lede",
-        lede_en: "No need to hand-write `CREATE TABLE` SQL or install external migration CLIs. Add `#[derive(Model)]` to a Rust struct and Yav creates the SQL schema and typed queries for you.",
+        lede_en: "No need to hand-write CREATE TABLE SQL or install external migration CLIs. Add #[derive(Model)] to a Rust struct and Yav creates the SQL schema and typed queries for you.",
         s1_t_key: "book.l9.s1_t",
         s1_t_en: "Name your SQL table",
         s1_d_key: "book.l9.s1_d",
-        s1_d_en: "Put `#[derive(Model)]` and `#[table(\"tasks\")]` right above your struct definition.",
+        s1_d_en: "Put #[derive(Model)] and #[table(\"tasks\")] right above your struct definition.",
         s2_t_key: "book.l9.s2_t",
         s2_t_en: "Mark keys & links",
         s2_d_key: "book.l9.s2_d",
-        s2_d_en: "`#[primary_key]`, `#[unique]`, and `#[belongs_to(User)]` tell SQLite/PostgreSQL how rows connect.",
+        s2_d_en: "#[primary_key], #[unique], and #[belongs_to(User)] tell SQLite/PostgreSQL how rows connect.",
         s3_t_key: "book.l9.s3_t",
         s3_t_en: "Auto-generate SQL diffs",
         s3_d_key: "book.l9.s3_d",
-        s3_d_en: "Run `yav db diff` to compare your structs against the live database and generate safe SQL.",
+        s3_d_en: "Run yav db diff to compare your structs against the live database and generate safe SQL.",
         p1_key: "book.l9.p1",
         p1_en: "Basic Task struct",
         p1_code: L9_DEF,
@@ -442,7 +442,7 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Add priority: i32",
         p2_code: L9_PRI,
         tip_d_key: "book.l9.tip_d",
-        tip_d_en: "Click \"Add priority: i32\" above and look at the Preview panel — it immediately includes `priority INTEGER NOT NULL` in the SQL.",
+        tip_d_en: "Click \"Add priority: i32\" above and look at the Preview panel — it immediately includes priority INTEGER NOT NULL in the SQL.",
         starter_code: L9_DEF,
         ex_q_key: "book.l9.ex_q",
         ex_q_en: "Which derive macro turns a Rust struct into a Yav database model with auto-migrations?",
@@ -451,7 +451,7 @@ pub const LESSONS: &[LessonSpec] = &[
         ex_after: ")]",
         ex_answers: "Model",
         ex_hint_key: "book.l9.ex_hint",
-        ex_hint_en: "Hint: `Model`.",
+        ex_hint_en: "Hint: Model.",
     },
     LessonSpec {
         idx: 10,
@@ -463,19 +463,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l10.title",
         title_en: "Open Panels & Filter Lists Using HTML Attributes",
         lede_key: "book.l10.lede",
-        lede_en: "Need a button that toggles a panel or a search box that filters items as you type? Add a `yav:*` attribute in your HTML — Yav handles the click and keyboard logic for you.",
+        lede_en: "Need a button that toggles a panel or a search box that filters items as you type? Add a yav:* attribute in your HTML — Yav handles the click and keyboard logic for you.",
         s1_t_key: "book.l10.s1_t",
         s1_t_en: "Toggle any ID",
         s1_d_key: "book.l10.s1_d",
-        s1_d_en: "Add `yav:toggle=\"#panel\"` on a button to show or hide `#panel` on click with proper ARIA state.",
+        s1_d_en: "Add yav:toggle=\"#panel\" on a button to show or hide #panel on click with proper ARIA state.",
         s2_t_key: "book.l10.s2_t",
         s2_t_en: "Live list search",
         s2_d_key: "book.l10.s2_d",
-        s2_d_en: "Put `yav:filter-target=\".api-row\"` on an `<input>` to hide rows that don't match what you type.",
+        s2_d_en: "Put yav:filter-target=\".api-row\" on an <input> to hide rows that don't match what you type.",
         s3_t_key: "book.l10.s3_t",
         s3_t_en: "Loaded only if needed",
         s3_d_key: "book.l10.s3_d",
-        s3_d_en: "Pages that don't use `yav:*` attributes ship 0 bytes of JavaScript (`yav check --zero-js` verifies it).",
+        s3_d_en: "Pages that don't use yav:* attributes ship 0 bytes of JavaScript (yav check --zero-js verifies it).",
         p1_key: "book.l10.p1",
         p1_en: "Interactive demo",
         p1_code: L10_DEF,
@@ -483,16 +483,16 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "Toggle secret ->",
         p2_code: L10_ALT,
         tip_d_key: "book.l10.tip_d",
-        tip_d_en: "Type \"users\" in the search box or click \"Toggle API Key\" inside the Preview panel to test `yav:*` behavior live.",
+        tip_d_en: "Type \"users\" in the search box or click \"Toggle API Key\" inside the Preview panel to test yav:* behavior live.",
         starter_code: L10_DEF,
         ex_q_key: "book.l10.ex_q",
-        ex_q_en: "Which attribute turns a button into an automatic show/hide toggle for `#panel`?",
+        ex_q_en: "Which attribute turns a button into an automatic show/hide toggle for #panel?",
         ex_before: "<button ",
         ex_placeholder: "yav:...",
         ex_after: "=\"#panel\">\"Open\"</button>",
         ex_answers: "yav:toggle",
         ex_hint_key: "book.l10.ex_hint",
-        ex_hint_en: "Hint: `yav:toggle`.",
+        ex_hint_en: "Hint: yav:toggle.",
     },
     LessonSpec {
         idx: 11,
@@ -504,19 +504,19 @@ pub const LESSONS: &[LessonSpec] = &[
         title_key: "book.l11.title",
         title_en: "Drop In Built-In Cards, Meters & Badges",
         lede_key: "book.l11.lede",
-        lede_en: "Yav comes with 117+ styled components out of the box. Import them directly inside `rsx!` or copy any component into your own folder with `yav add` so you can customize every class.",
+        lede_en: "Yav comes with 117+ styled components out of the box. Import them directly inside rsx! or copy any component into your own folder with yav add so you can customize every class.",
         s1_t_key: "book.l11.s1_t",
         s1_t_en: "Use UI tags directly",
         s1_d_key: "book.l11.s1_d",
-        s1_d_en: "Write `<StatCard />`, `<QuotaBar />`, or `<Badge />` in `rsx!` without installing any UI library.",
+        s1_d_en: "Write <StatCard />, <QuotaBar />, or <Badge /> in rsx! without installing any UI library.",
         s2_t_key: "book.l11.s2_t",
         s2_t_en: "Update props cleanly",
         s2_d_key: "book.l11.s2_d",
-        s2_d_en: "Change numbers, percentages (`pct={28}`), or color variants right inside Rust.",
+        s2_d_en: "Change numbers, percentages (pct={28}), or color variants right inside Rust.",
         s3_t_key: "book.l11.s3_t",
         s3_t_en: "Customize with yav add",
         s3_d_key: "book.l11.s3_d",
-        s3_d_en: "Run `yav add button` to copy clean RSX component files into `src/components/`.",
+        s3_d_en: "Run yav add button to copy clean RSX component files into src/components/.",
         p1_key: "book.l11.p1",
         p1_en: "Healthy (28%)",
         p1_code: L11_DEF,
@@ -524,16 +524,16 @@ pub const LESSONS: &[LessonSpec] = &[
         p2_en: "High load (88%)",
         p2_code: L11_HIGH,
         tip_d_key: "book.l11.tip_d",
-        tip_d_en: "Try clicking \"High load (88%)\" or editing `pct={28}` in \"Edit code\" to watch the QuotaBar meter fill up.",
+        tip_d_en: "Try clicking \"High load (88%)\" or editing pct={28} in \"Edit code\" to watch the QuotaBar meter fill up.",
         starter_code: L11_DEF,
         ex_q_key: "book.l11.ex_q",
-        ex_q_en: "Which CLI command copies a built-in UI component file into your own `src/components/` folder?",
+        ex_q_en: "Which CLI command copies a built-in UI component file into your own src/components/ folder?",
         ex_before: "yav ",
         ex_placeholder: "cmd",
         ex_after: " button",
         ex_answers: "add",
         ex_hint_key: "book.l11.ex_hint",
-        ex_hint_en: "Hint: `add` (used like `yav add button`).",
+        ex_hint_en: "Hint: add (used like yav add button).",
     },
     LessonSpec {
         idx: 12,
@@ -549,15 +549,15 @@ pub const LESSONS: &[LessonSpec] = &[
         s1_t_key: "book.l12.s1_t",
         s1_t_en: "8 themes, zero flash",
         s1_d_key: "book.l12.s1_d",
-        s1_d_en: "Drop in `<ThemeSelector />` and Yav applies theme colors before the browser paints the page.",
+        s1_d_en: "Drop in <ThemeSelector /> and Yav applies theme colors before the browser paints the page.",
         s2_t_key: "book.l12.s2_t",
         s2_t_en: "Export static HTML",
         s2_d_key: "book.l12.s2_d",
-        s2_d_en: "`yav export --output dist` saves pre-rendered HTML pages, CSS, and `sitemap.xml` to `dist/`.",
+        s2_d_en: "yav export --output dist saves pre-rendered HTML pages, CSS, and sitemap.xml to dist/.",
         s3_t_key: "book.l12.s3_t",
         s3_t_en: "Deploy anywhere",
         s3_d_key: "book.l12.s3_d",
-        s3_d_en: "Upload `dist/` to Cloudflare, Netlify, or GitHub Pages — or run the compiled Rust server binary.",
+        s3_d_en: "Upload dist/ to Cloudflare, Netlify, or GitHub Pages — or run the compiled Rust server binary.",
         p1_key: "book.l12.p1",
         p1_en: "Editorial (Dark)",
         p1_code: L12_DEF,
@@ -568,13 +568,13 @@ pub const LESSONS: &[LessonSpec] = &[
         tip_d_en: "Click the theme cards in the Preview panel on the right to preview dark and light palettes live.",
         starter_code: L12_DEF,
         ex_q_key: "book.l12.ex_q",
-        ex_q_en: "Which CLI command saves your whole app as static HTML files inside `dist/`?",
+        ex_q_en: "Which CLI command saves your whole app as static HTML files inside dist/?",
         ex_before: "$ ",
         ex_placeholder: "command",
         ex_after: " --output dist",
         ex_answers: "yav export",
         ex_hint_key: "book.l12.ex_hint",
-        ex_hint_en: "Hint: `yav export`.",
+        ex_hint_en: "Hint: yav export.",
     },
 ];
 
@@ -592,7 +592,7 @@ fn escape_html(s: &str) -> String {
     out
 }
 
-/// Highlights Rust / RSX / `.yav` / CLI lines using the exact `.token-*` classes from `app.css`.
+/// Highlights Rust / RSX / .yav / CLI lines using the exact .token-* classes from app.css.
 fn highlight_line(line: &str, mode: &str) -> String {
     let trimmed = line.trim_start();
     if mode == "cli" {
@@ -671,7 +671,7 @@ fn highlight_line(line: &str, mode: &str) -> String {
             continue;
         }
 
-        // HTML / RSX tags (`</tag`, `<Tag`, `/>`, `>`)
+        // HTML / RSX tags (</tag, <Tag, />, >)
         if ch == '<' && i + 1 < len && (bytes[i + 1].is_ascii_alphabetic() || bytes[i + 1] == b'/' || bytes[i + 1] == b'>') {
             if bytes[i + 1] == b'>' {
                 out.push_str("<span class=\"token-tag\">&lt;&gt;</span>");
@@ -715,7 +715,7 @@ fn highlight_line(line: &str, mode: &str) -> String {
             while i < len && (bytes[i].is_ascii_alphanumeric() || bytes[i] == b'_' || bytes[i] == b':') {
                 i += 1;
             }
-            // Check macro `!`
+            // Check macro !
             if i < len && bytes[i] == b'!' {
                 i += 1;
                 out.push_str("<span class=\"token-macro\">");
@@ -724,7 +724,7 @@ fn highlight_line(line: &str, mode: &str) -> String {
                 continue;
             }
             let ident = &line[start..i];
-            // Check HTML attribute `ident=`
+            // Check HTML attribute ident=
             if i < len && bytes[i] == b'=' {
                 out.push_str("<span class=\"token-attr\">");
                 out.push_str(&escape_html(ident));
@@ -892,15 +892,15 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                     <span class="sec-rule"></span>
                     <span class="r">{lesson.slug}</span>
                 </div>
-                <h1 class="text-[26px] sm:text-[34px] font-bold text-paper tracking-[-0.03em] leading-tight" data-i18n={lesson.title_key}>
+                <h2 class="text-[26px] sm:text-[34px] font-bold text-paper tracking-[-0.03em] leading-tight" data-i18n={lesson.title_key}>
                     {lesson.title_en}
-                </h1>
+                </h2>
                 <p class="text-mute text-[15.5px] leading-relaxed" data-i18n={lesson.lede_key}>
                     {lesson.lede_en}
                 </p>
             </div>
 
-            // Step-by-step plain-language breakdown matching Editorial Blueprint `.cells`
+            // Step-by-step plain-language breakdown matching Editorial Blueprint .cells
             <div class="space-y-2.5">
                 <div class="label text-[10.5px] text-dim font-mono uppercase tracking-wider flex items-center gap-2">
                     <span class="text-oxide">"→"</span>
@@ -925,31 +925,35 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                 </div>
             </div>
 
-            // Interactive Code & Result Window — IDENTICAL `.ide-window` styling to Docs & HomeStudio
+            // Interactive Code & Result Window — IDENTICAL .ide-window styling to Docs & HomeStudio
             <div class="ide-window">
-                <div class="ide-head flex-wrap !h-auto min-h-[38px] gap-2">
-                    <div class="flex items-stretch h-[38px]">
+                <div class="ide-head !h-auto flex-col sm:flex-row sm:!h-[38px] !items-stretch sm:!items-center justify-between !p-0">
+                    <div class="flex items-stretch h-[38px] border-b sm:border-b-0 border-rule min-w-0">
                         <button
                             id={syn_tab_id}
                             type="button"
                             onclick={format!("window.switchBookCodeMode({idx}, 'view')")}
-                            class="ide-tab-btn active"
+                            class="ide-tab-btn active flex-1 sm:flex-initial justify-center truncate"
                         >
-                            {render_icon("code", IconSize::Sm, Some("w-3.5 h-3.5 text-oxide"), None)}
-                            <span>{lesson.filename}</span>
+                            if lesson.mode == "cli" {
+                                {render_icon("terminal", IconSize::Sm, Some("w-3.5 h-3.5 text-oxide shrink-0"), None)}
+                            } else {
+                                {render_icon("code", IconSize::Sm, Some("w-3.5 h-3.5 text-oxide shrink-0"), None)}
+                            }
+                            <span class="truncate">{lesson.filename}</span>
                         </button>
                         <button
                             id={edit_tab_id}
                             type="button"
                             onclick={format!("window.switchBookCodeMode({idx}, 'edit')")}
-                            class="ide-tab-btn"
+                            class="ide-tab-btn flex-1 sm:flex-initial justify-center"
                         >
-                            {render_icon("sliders", IconSize::Sm, Some("w-3 h-3 text-oxide"), None)}
+                            {render_icon("file-text", IconSize::Sm, Some("w-3 h-3 text-oxide shrink-0"), None)}
                             <span data-i18n="book.tryit.tab_edit">"Edit code"</span>
                         </button>
                     </div>
 
-                    <div class="flex items-center gap-2 py-1 pr-2">
+                    <div class="flex items-center justify-end gap-2 px-3 py-1.5 sm:py-0 sm:pr-2.5 shrink-0">
                         <button
                             type="button"
                             onclick={format!("window.copyBookCode({idx}, this)")}
@@ -978,33 +982,32 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                     </div>
                 </div>
 
-                // Clickable Quick Experiment Strip (zero fear of syntax errors!)
-                <div class="px-4 py-2 border-b border-rule bg-[#0e0e11] flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                    <span class="text-dim uppercase tracking-wider text-[10px]" data-i18n="book.tryit.try_lbl">"Try:"</span>
-                    <button
-                        type="button"
-                        data-preset-code={lesson.p1_code}
-                        onclick={format!("window.applyBookPreset({idx}, this)")}
-                        class="px-2.5 py-1 border border-rule-2 bg-ink-2 text-paper-2 hover:border-oxide hover:text-paper transition-colors cursor-pointer"
-                        data-i18n={lesson.p1_key}
-                    >
-                        {lesson.p1_en}
-                    </button>
-                    <button
-                        type="button"
-                        data-preset-code={lesson.p2_code}
-                        onclick={format!("window.applyBookPreset({idx}, this)")}
-                        class="px-2.5 py-1 border border-rule-2 bg-ink-2 text-paper-2 hover:border-oxide hover:text-paper transition-colors cursor-pointer"
-                        data-i18n={lesson.p2_key}
-                    >
-                        {lesson.p2_en}
-                    </button>
-                </div>
-
-                // Exact 50 / 50 Split Workspace (Left 50%: Syntax / Editable Code, Right 50%: Browser Preview & HTML Output)
+                // Exact 50 / 50 Split Workspace: `TRY:` (left) sits on the exact same line as `Preview | HTML Output` (right)
                 <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-rule">
-                    // Left 50%: Identical line-numbered syntax view (default) + Editable textarea tab
+                    // Left 50%: Try Presets Strip + Code Pane (Syntax or Editable)
                     <div class="flex flex-col min-w-0">
+                        <div class="px-3.5 min-h-[42px] py-1.5 border-b border-rule bg-[#0e0e11] flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                            <span class="text-dim uppercase tracking-wider text-[10px]" data-i18n="book.tryit.try_lbl">"Try:"</span>
+                            <button
+                                type="button"
+                                data-preset-code={lesson.p1_code}
+                                onclick={format!("window.applyBookPreset({idx}, this)")}
+                                class="px-2.5 py-0.5 border border-rule-2 bg-ink-2 text-paper-2 hover:border-oxide hover:text-paper transition-colors cursor-pointer"
+                                data-i18n={lesson.p1_key}
+                            >
+                                {lesson.p1_en}
+                            </button>
+                            <button
+                                type="button"
+                                data-preset-code={lesson.p2_code}
+                                onclick={format!("window.applyBookPreset({idx}, this)")}
+                                class="px-2.5 py-0.5 border border-rule-2 bg-ink-2 text-paper-2 hover:border-oxide hover:text-paper transition-colors cursor-pointer"
+                                data-i18n={lesson.p2_key}
+                            >
+                                {lesson.p2_en}
+                            </button>
+                        </div>
+
                         <div id={syn_pane_id} class={code_bg}>
                             <div id={gutter_id} class="select-none text-right pr-3 text-faint border-r border-rule font-mono text-[13px] leading-[1.75] py-4 pl-3 whitespace-pre">
                                 {Node::raw(gutter_str)}
@@ -1029,9 +1032,9 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                         </div>
                     </div>
 
-                    // Right 50%: Real Browser Viewport & HTML Output
+                    // Right 50%: Preview | HTML Output Tabs (same line as TRY:) + Real Browser Viewport
                     <div class="bg-sunk flex flex-col min-w-0">
-                        <div class="px-3.5 h-[38px] border-b border-rule flex items-center justify-between bg-[#101012] font-mono text-[11px]">
+                        <div class="px-3.5 h-[42px] border-b border-rule flex items-center justify-between bg-[#101012] font-mono text-[11px]">
                             <div class="flex items-center gap-3 h-full">
                                 <button
                                     id={res_tab_id}
@@ -1106,7 +1109,7 @@ pub fn render_lesson(lesson: &LessonSpec) -> Node {
                 </div>
             </div>
 
-            // Single concise tip alert matching Docs `.alert-box`
+            // Single concise tip alert matching Docs .alert-box
             <div class="alert-box alert-oxide items-start text-[13.5px] leading-relaxed text-paper-2">
                 {render_icon("sparkles", IconSize::Sm, Some("w-4 h-4 text-oxide shrink-0 mt-0.5"), None)}
                 <p data-i18n={lesson.tip_d_key}>{lesson.tip_d_en}</p>

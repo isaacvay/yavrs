@@ -3,10 +3,11 @@
 use super::shell::Entry;
 
 pub const ENTRIES: &[Entry] = &[
-    // Breadcrumbs
+    // Breadcrumbs & Title
     ("docs.bc.docs", "docs", "docs", "docs", "doku"),
     ("docs.bc.manual", "engineering-manual", "manuel-ingenierie", "manual-ingenieria", "entwickler-handbuch"),
     ("docs.bc.stable", "· stable", "· stable", "· estable", "· stabil"),
+    ("docs.hero.h1", "Documentation & Engineering Manual", "Documentation & Manuel d'ingénierie", "Documentación y Manual Técnico", "Dokumentation & Entwicklerhandbuch"),
 
     // 2. Components & RSX
     ("docs.comp.2_1_p1", "The ", "La macro procédurale ", "La macro procedimental ", "Das prozedurale Makro "),

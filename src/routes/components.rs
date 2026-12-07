@@ -9,8 +9,8 @@ use crate::components::*;
 pub async fn components(_req: Request) -> yav::server::HtmlPage {
     let page = rsx! {
         <AppLayout>
-            // Sticky sub-navigation breadcrumbs bar
-            <div class="border-b border-rule bg-ink/90 backdrop-blur-md sticky top-14 z-20">
+            // Sub-navigation breadcrumbs bar (non-sticky so it never clips under h-16 navbar)
+            <div class="border-b border-rule bg-ink-2/60">
                 <div class="wrap py-3 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
                     <div class="flex items-center gap-2 text-dim">
                         <a href="/" class="hover:text-paper transition-colors flex items-center gap-1.5 text-mute">
@@ -74,6 +74,9 @@ pub async fn components(_req: Request) -> yav::server::HtmlPage {
 
                     // Main Component Showcase Articles
                     <article class="lg:col-span-9 space-y-20 min-w-0">
+                        <h1 class="text-[28px] sm:text-[34px] font-bold text-paper tracking-[-0.03em] leading-tight pb-6 border-b border-rule" data-i18n="comp.hero.h1">
+                            "UI Components & Vector Icon Catalog"
+                        </h1>
                         <ComponentButtons />
                         <ComponentBadges />
                         <ComponentForms />
@@ -143,7 +146,7 @@ pub async fn components(_req: Request) -> yav::server::HtmlPage {
     };
     website_page(
         "Components & Icon Catalog — Yav.rs",
-        "Inspect 60+ interactive UI primitives, zero-JS micro-actions, cursor engines, and 13,000+ vector icons optimized for zero-overhead Rust SSR and WASM applications.",
+        "Inspect 117+ accessible UI primitives across 58 modules, zero-JS micro-actions, cursor engines, and 13,000+ vector icons optimized for zero-overhead Rust SSR.",
         "/components",
         page,
     )

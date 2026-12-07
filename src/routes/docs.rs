@@ -11,8 +11,8 @@ use crate::components::*;
 pub async fn docs(_req: Request) -> yav::server::HtmlPage {
     let page = rsx! {
         <AppLayout>
-            // Standard Docs Sub-Header / Breadcrumb Bar (Sticky under site header)
-            <div class="border-b border-rule bg-ink/90 backdrop-blur-md sticky top-14 z-20">
+            // Standard Docs Sub-Header / Breadcrumb Bar (non-sticky so it never clips under h-16 navbar)
+            <div class="border-b border-rule bg-ink-2/60">
                 <div class="wrap py-3 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
                     <div class="flex items-center gap-2 text-dim">
                         <a href="/" class="hover:text-paper transition-colors flex items-center gap-1.5 text-mute">
@@ -62,6 +62,9 @@ pub async fn docs(_req: Request) -> yav::server::HtmlPage {
 
                     // Center Documentation Content (col-span-9 on lg, col-span-7 on xl)
                     <article class="lg:col-span-9 xl:col-span-7 prose-doc space-y-20 min-w-0">
+                        <h1 class="text-[28px] sm:text-[34px] font-bold text-paper tracking-[-0.03em] leading-tight pb-6 border-b border-rule" data-i18n="docs.hero.h1">
+                            "Documentation & Engineering Manual"
+                        </h1>
                         <DocsGettingStarted />
                         <DocsComponents />
                         <DocsServer />

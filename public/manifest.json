@@ -1,11 +1,15 @@
 {
+  "id": "/",
   "name": "Yav.rs — The Web Framework for Rust",
   "short_name": "Yav.rs",
-  "description": "High-velocity Rust web framework with file-system routing, standalone Tailwind JIT, and zero JavaScript hydration tax.",
+  "description": "High-velocity full-stack Rust web framework (v0.2.5) with compiled RSX, 117+ UI components, file-system routing, standalone Tailwind JIT, and zero hydration overhead.",
   "start_url": "/",
+  "scope": "/",
+  "lang": "en",
   "display": "standalone",
   "background_color": "#0b0b0d",
   "theme_color": "#0b0b0d",
+  "categories": ["developer", "documentation"],
   "icons": [
     {
       "src": "/public/favicon.svg",

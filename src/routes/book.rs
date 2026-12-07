@@ -9,8 +9,8 @@ use crate::components::*;
 pub async fn book(_req: Request) -> yav::server::HtmlPage {
     let page = rsx! {
         <AppLayout>
-            // Sticky Sub-Header / Breadcrumb Bar
-            <div class="border-b border-rule bg-ink/90 backdrop-blur-md sticky top-14 z-20">
+            // Clean Breadcrumb Bar (non-sticky so it never clips behind h-16 site header on scroll)
+            <div class="border-b border-rule bg-ink-2/60">
                 <div class="wrap py-3 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
                     <div class="flex items-center gap-2 text-dim">
                         <a href="/" class="hover:text-paper transition-colors flex items-center gap-1.5 text-mute">
@@ -35,8 +35,8 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
                 </div>
             </div>
 
-            // Main Interactive Book Workspace (wide 1440px frame so 50/50 Code + Preview has generous width)
-            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 py-8 sm:py-10">
+            // Main Interactive Book Workspace aligned to `.wrap` & `.rails`
+            <div class="wrap py-8 sm:py-10">
                 // Mobile & Tablet Quick Lesson Selector Strip
                 <div class="lg:hidden pb-6">
                     <div class="label pb-2 text-[10.5px] text-dim font-mono flex items-center justify-between">
@@ -59,7 +59,7 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 xl:gap-10 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-6 xl:gap-8 items-start">
                     <BookSidebar />
                     <div id="book-main-col" class="min-w-0 space-y-8">
                         // Welcoming Orientation Card (clean, plain-language guide)
@@ -68,9 +68,9 @@ pub async fn book(_req: Request) -> yav::server::HtmlPage {
                             <div class="label label-oxide font-mono" data-i18n="book.hero.kicker">
                                 "INTERACTIVE YAV.RS BOOK · START FROM ZERO"
                             </div>
-                            <h2 class="text-[22px] sm:text-[26px] font-bold text-paper tracking-[-0.03em] leading-snug" data-i18n="book.hero.title">
+                            <h1 class="text-[22px] sm:text-[26px] font-bold text-paper tracking-[-0.03em] leading-snug" data-i18n="book.hero.title">
                                 "Learn Yav.rs without getting lost."
-                            </h2>
+                            </h1>
                             <p class="text-[14px] sm:text-[15px] text-mute leading-relaxed" data-i18n="book.hero.desc">
                                 "Each chapter breaks one idea into 3 short steps, shows the real code with line-by-line colors, and lets you test changes safely on the right."
                             </p>

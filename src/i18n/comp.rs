@@ -3,6 +3,9 @@
 use super::shell::Entry;
 
 pub const ENTRIES: &[Entry] = &[
+    // Page Heading
+    ("comp.hero.h1", "UI Components & Vector Icon Catalog", "Catalogue de Composants UI & Icônes", "Catálogo de Componentes UI e Iconos", "UI-Komponenten & Vektor-Icons"),
+
     // Auth Card
     ("comp.auth.aes", "256-bit AES", "AES 256 bits", "AES de 256 bits", "256-Bit-AES"),
     ("comp.auth.card_sub", "Enter your engineer credentials to access the cluster", "Saisissez vos identifiants ingénieur pour accéder au cluster", "Introduce tus credenciales de ingeniero para acceder al clúster", "Gib deine Engineer-Zugangsdaten ein, um auf den Cluster zuzugreifen"),
