@@ -569,12 +569,22 @@ button.is-copied:hover svg {
 .toc .book-nav-item.is-active { color: var(--paper); border-left-color: var(--oxide); background: rgba(224, 89, 47, 0.08); font-weight: 500; }
 
 /* Book Tryit Result Stage */
-.book-preview-stage .card { padding: 14px 16px; border: 1px solid var(--rule-2); background: var(--ink-2); border-radius: 6px; display: flex; flex-direction: column; gap: 8px; }
-.book-preview-stage h2 { font-size: 20px; font-weight: 700; color: var(--paper); }
-.book-preview-stage h3 { font-size: 16px; font-weight: 600; color: var(--paper); }
-.book-preview-stage p { font-size: 13px; color: var(--paper-2); line-height: 1.5; }
+.book-preview-stage .card { padding: 16px; border: 1px solid var(--rule-2); background: var(--ink-2); border-radius: 4px; display: flex; flex-direction: column; gap: 10px; }
+.book-preview-stage h1 { font-size: 22px; font-weight: 700; color: var(--paper); line-height: 1.2; }
+.book-preview-stage h2 { font-size: 19px; font-weight: 700; color: var(--paper); }
+.book-preview-stage h3 { font-size: 15.5px; font-weight: 600; color: var(--paper); }
+.book-preview-stage p { font-size: 13px; color: var(--paper-2); line-height: 1.55; }
 .book-preview-stage a { color: var(--oxide); font-size: 12.5px; font-family: 'Geist Mono', monospace; text-decoration: underline; }
 .book-preview-stage .list { list-style: disc; padding-left: 18px; font-size: 13px; color: var(--paper-2); display: flex; flex-direction: column; gap: 4px; }
+.book-preview-stage .badge { display: inline-flex; width: fit-content; align-items: center; padding: 2px 8px; font-size: 11px; font-family: 'Geist Mono', monospace; font-weight: 600; border-radius: 3px; }
+.book-preview-stage .badge.ok { background: rgba(156, 198, 155, 0.14); color: var(--ok); border: 1px solid rgba(156, 198, 155, 0.35); }
+.book-preview-stage .badge.oxide { background: rgba(224, 89, 47, 0.14); color: var(--oxide); border: 1px solid rgba(224, 89, 47, 0.35); }
+.book-preview-stage .badge.dim { background: var(--ink-3); color: var(--mute); border: 1px solid var(--rule-2); }
+.book-preview-stage .btn-demo { display: inline-block; width: fit-content; padding: 7px 14px; font-size: 12px; font-family: 'Geist Mono', monospace; font-weight: 600; border-radius: 2px; }
+.book-preview-stage .btn-demo.oxide { background: var(--oxide); color: #160904; }
+.book-preview-stage .btn-demo.solid { background: var(--paper); color: var(--ink); }
+.book-preview-stage .stat-card { padding: 14px; border: 1px solid var(--rule-2); background: var(--ink-2); border-radius: 4px; }
+.book-preview-stage .quota-box { padding: 12px 14px; border: 1px solid var(--rule-2); background: var(--ink-2); border-radius: 4px; }
 .book-preview-stage [data-class-active="true"], .book-preview-stage .active { color: var(--oxide-hi); }
 
 .prose-doc p { color: var(--mute); line-height: 1.75; font-size: 15.5px; }
